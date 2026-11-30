@@ -1,6 +1,6 @@
 name: Deploy web-portofolio
 
-# CI/CD: Quality gate (GitHub runner) -> Atomic static release (Self-hosted VPS runner)
+# CI/CD: Quality gate (GitHub runner) -> Atomic static release (GitHub-hosted SSH + rsync)
 on:
   push:
     branches: [main]
@@ -67,35 +67,45 @@ jobs:
     needs: quality
     # Guard: hanya main yang boleh menyentuh produksi, dari trigger mana pun.
     if: github.ref == 'refs/heads/main'
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     steps:
-      - name: Clean stale workspace
-        run: rm -rf site
-
       - name: Download build artifact
         uses: actions/download-artifact@v4
         with:
           name: site-${{ github.sha }}
           path: site
 
-      - name: Release atomically
+      - name: Setup SSH key
+        env:
+          SSH_KEY: ${{ secrets.SERVER_DEPLOY_KEY }}
         run: |
-          set -euo pipefail
-          DEST=/var/www/ryanprayoga.dev
-          SHA_SHORT="${GITHUB_SHA:0:7}"
-          RELEASE="$DEST/releases/$SHA_SHORT"
-          mkdir -p "$RELEASE"
-          rsync -a --delete site/ "$RELEASE/"
-          ln -sfn "$RELEASE" "$DEST/current.tmp"
-          mv -Tf "$DEST/current.tmp" "$DEST/current"
-          echo "✅ Released $SHA_SHORT -> $DEST/current"
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
 
-      - name: Prune old releases (keep 5)
+      - name: Release atomically via SSH + rsync
+        env:
+          HOST: ${{ secrets.SERVER_HOST }}
+          USER: ${{ secrets.SERVER_USER }}
+          FULL_SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
-          cd /var/www/ryanprayoga.dev/releases
-          ls -1t | tail -n +6 | xargs -r rm -rf
-          echo "✅ Pruned; kept $(ls -1 | wc -l) release(s)"
+          SHA_SHORT="${FULL_SHA:0:7}"
+          DEST=/var/www/ryanprayoga.dev
+          RELEASE="$DEST/releases/$SHA_SHORT"
+          SSH_OPTS="-i ~/.ssh/deploy_key -o StrictHostKeyChecking=no -p 22"
+
+          ssh $SSH_OPTS "$USER@$HOST" "mkdir -p '$RELEASE'"
+          rsync -az --delete -e "ssh $SSH_OPTS" site/ "$USER@$HOST:$RELEASE/"
+          ssh $SSH_OPTS "$USER@$HOST" "bash -s" <<EOF
+            set -euo pipefail
+            ln -sfn "$RELEASE" "$DEST/current.tmp"
+            mv -Tf "$DEST/current.tmp" "$DEST/current"
+            echo "✅ Released $SHA_SHORT -> $DEST/current"
+            cd "$DEST/releases"
+            ls -1t | tail -n +6 | xargs -r rm -rf
+            echo "✅ Pruned; kept \$(ls -1 | wc -l) release(s)"
+          EOF
 
       - name: Health check
         run: |
