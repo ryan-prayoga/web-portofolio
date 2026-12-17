@@ -124,7 +124,7 @@ job `deploy` (self-hosted) merilisnya secara atomic ke
 
 5. **Verifikasi live** — `https://ryanprayoga.dev` dan `https://freelance.ryanprayoga.dev`
    keduanya harus aktif melayani konten masing-masing dengan SSL otomatis dari Caddy.
-   Cek juga `/work/pantauanggaran`, `/freelance`, dan `/sitemap.xml`.
+   Cek juga `/work/statuswahd`, `/freelance`, dan `/sitemap.xml`.
 
 6. **Matikan proses PM2 lama**
 

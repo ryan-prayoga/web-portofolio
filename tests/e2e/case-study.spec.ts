@@ -6,12 +6,12 @@ test('renders a featured case study from the production build', async ({ page })
   page.on('pageerror', (error) => browserErrors.push(error.message));
 
   // When
-  const response = await page.goto('/work/pantauanggaran');
+  const response = await page.goto('/work/statuswahd');
 
   // Then
   expect(response?.status()).toBe(200);
-  await expect(page).toHaveTitle('Pantau Anggaran — Case Study · Ryan Prayoga');
-  await expect(page.locator('h1')).toHaveText('Pantau Anggaran');
+  await expect(page).toHaveTitle('Status WA HD — Case Study · Ryan Prayoga');
+  await expect(page.locator('h1')).toHaveText('Status WA HD');
   expect(browserErrors).toEqual([]);
 });
 

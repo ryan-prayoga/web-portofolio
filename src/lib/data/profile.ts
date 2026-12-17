@@ -5,20 +5,20 @@
  */
 export const profile = {
   name: 'Ryan Prayoga',
-  role: 'Fullstack Developer · Team Lead',
+  role: 'Full Stack Developer & Team Lead',
   location: 'Tangerang, Indonesia',
   company: 'PT Traspac Makmur Sejahtera',
   experienceYears: '4+',
   /** 2 FE + 2 BE — tim 5 orang termasuk lead, sesuai CV */
-  teamSize: 4,
+  teamSize: 5,
   productionApps: '10+',
   education: {
     university: {
       school: 'Universitas Pasundan (UNPAS), Bandung',
       program: 'S1 Teknik Informatika',
       note: {
-        en: 'Expected Feb 2027',
-        id: 'Ekspektasi Lulus Feb 2027',
+        en: 'Expected May 2027',
+        id: 'Perkiraan Lulus Mei 2027',
       },
     },
     smk: {

@@ -100,33 +100,32 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         'Deterministic scorecard auditing native UI codebases automatically',
       ],
     },
-    pantauanggaran: {
+    statuswahd: {
       problem:
-        'Indonesian government procurement publishes millions of records, but the public has no practical way to spot anomalies — the data is too large, too messy, and spread across regions.',
-      role: 'Solo build: data pipeline, backend, ML clustering, frontend, and deployment.',
+        'WhatsApp can blur fine details when compressing a video for Status. I wanted a way to prepare the video on a phone without installing a separate editor.',
+      role: 'I built the React and TypeScript PWA, the video processing pipeline, and the WhatsApp delivery flow.',
       decisions: [
         {
-          title: 'PostGIS as the analytical core',
-          body: 'Region geometry lives in PostGIS with GiST indexes; map GeoJSON is served from materialized views (province_map_geoms, region_year_stats) refreshed by the deploy pipeline — the API never assembles geometry per request.',
+          title: 'Local processing',
+          body: 'FFmpeg runs in the browser via WebAssembly. Users can prepare videos without uploading the original file.',
         },
         {
-          title: 'Search that survives dirty data',
-          body: 'Package names are indexed three ways: tsvector GIN for full-text, gin_trgm_ops for fuzzy matching against typo-ridden entries, and JSONB GIN over raw payloads.',
+          title: 'A separate worker',
+          body: 'A Web Worker handles encoding so the main thread can respond to user input.',
         },
         {
-          title: 'Clustering with an ablation study',
-          body: 'K-Means over agency spending profiles with spatial-lag features; K chosen via inertia, Silhouette, and Davies-Bouldin, and a spatial-feature ablation documents what the geography actually contributes. Results land in region_clusters and are served via the API.',
+          title: 'Consistent output',
+          body: 'The encoder produces H.264 video at 29.97 fps with BT.709 color metadata.',
         },
         {
-          title: 'Ethical framing as a product decision',
-          body: 'Everything is labeled "potential anomaly / needs review" — the platform surfaces signals for scrutiny, it does not accuse.',
+          title: 'Optional delivery',
+          body: 'Only tapping Send uploads the compressed file to the service for delivery to the user’s WhatsApp chat.',
         },
       ],
       results: [
-        '3M+ procurement records browsable by region, agency, and risk cluster',
-        'The only project in the fleet with CI running a real test gate (Go tests + svelte-check + compose validation) separate from deploy',
-        'Optional Redis cache degrades gracefully when absent',
-        'Live at pantauanggaran.ryanprayoga.dev',
+        '1080p video compression on the device',
+        'Optional delivery to a personal WhatsApp chat',
+        'statuswahd.ryanprayoga.dev',
       ],
     },
   },
@@ -217,33 +216,32 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         'Scorecard deterministik untuk mengaudit codebase UI native secara otomatis',
       ],
     },
-    pantauanggaran: {
+    statuswahd: {
       problem:
-        'Pengadaan pemerintah Indonesia mempublikasikan jutaan record data, namun masyarakat sulit mendeteksi anomali karena data terlalu besar, berantakan, dan tersebar di berbagai daerah.',
-      role: 'Solo build: data pipeline, backend, ML clustering, frontend, dan deployment.',
+        'Kompresi Status WhatsApp bisa membuat detail video tampak buram. Saya ingin pengguna bisa menyiapkan video di ponsel tanpa memasang aplikasi penyunting tambahan.',
+      role: 'Saya membangun PWA dengan React dan TypeScript, pemrosesan video, serta alur pengiriman ke WhatsApp.',
       decisions: [
         {
-          title: 'PostGIS sebagai inti analitikal',
-          body: 'Geometri wilayah disimpan di PostGIS dengan GiST index; GeoJSON peta disajikan dari materialized view (province_map_geoms, region_year_stats) yang di-refresh saat pipeline deploy — API tidak pernah merakit geometri per request.',
+          title: 'Pemrosesan lokal',
+          body: 'FFmpeg berjalan di browser melalui WebAssembly. Pengguna bisa menyiapkan video tanpa mengunggah berkas asli.',
         },
         {
-          title: 'Pencarian tangguh terhadap data kotor',
-          body: 'Nama paket diindeks tiga lapis: tsvector GIN untuk full-text, gin_trgm_ops untuk fuzzy matching nama bertipo, dan JSONB GIN di atas payload mentah.',
+          title: 'Proses latar belakang',
+          body: 'Web Worker menangani kompresi agar antarmuka tetap merespons input pengguna.',
         },
         {
-          title: 'Clustering dengan studi ablasi',
-          body: 'K-Means atas profil belanja instansi dengan fitur spatial-lag; K dipilih melalui inertia, Silhouette, dan Davies-Bouldin, disertai dokumentasi studi ablasi kontribusi geografi. Hasil disimpan di region_clusters dan disajikan via API.',
+          title: 'Format keluaran',
+          body: 'Encoder menghasilkan video H.264 pada 29,97 fps dengan metadata warna BT.709.',
         },
         {
-          title: 'Framing etis sebagai keputusan produk',
-          body: 'Semua temuan dilabeli "potensi anomali / perlu telaah" — platform memunculkan sinyal untuk diteliti bersama, bukan menuduh.',
+          title: 'Pengiriman opsional',
+          body: 'Berkas hasil kompresi baru diunggah ke layanan untuk diteruskan ke chat WhatsApp pengguna setelah pengguna menekan Kirim.',
         },
       ],
       results: [
-        '3jt+ record pengadaan dapat dijelajahi berdasarkan wilayah, instansi, dan klaster risiko',
-        'Satu-satunya proyek di armada dengan test gate CI riil (Go test + svelte-check + compose validation) terpisah dari deploy',
-        'Cache Redis opsional yang melakukan fallback secara aman jika server tidak ada',
-        'Live di pantauanggaran.ryanprayoga.dev',
+        'Kompresi video 1080p di perangkat pengguna',
+        'Pilihan pengiriman ke chat WhatsApp pribadi',
+        'statuswahd.ryanprayoga.dev',
       ],
     },
   },

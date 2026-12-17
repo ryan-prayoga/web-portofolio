@@ -57,7 +57,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     fig: 'fig.',
     hero: {
       positioning:
-        'I build and ship production web, mobile, and tooling systems. 4+ years across enterprise, government, and my own shipped products.',
+        'I’ve spent 4+ years building web and mobile apps for government and business clients. At Traspac, I led a team of five across 3–5 concurrent projects.',
       downloadCv: 'Download CV',
       contact: 'Email me',
       photoAlt: 'Ryan Prayoga',
@@ -117,7 +117,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
     fig: 'gbr.',
     hero: {
       positioning:
-        'Saya membangun dan merilis sistem web, mobile, dan tooling production. 4+ tahun di enterprise, government, dan produk rilisan sendiri.',
+        'Selama 4+ tahun saya membangun aplikasi web dan mobile untuk instansi pemerintah dan perusahaan. Di Traspac, saya memimpin tim beranggotakan lima orang yang menangani 3–5 proyek sekaligus.',
       downloadCv: 'Unduh CV',
       contact: 'Kirim email',
       photoAlt: 'Ryan Prayoga',

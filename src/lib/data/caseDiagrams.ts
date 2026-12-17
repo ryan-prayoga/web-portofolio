@@ -49,14 +49,14 @@ export const caseDiagrams: Record<Locale, Record<FeaturedSlug, CaseDiagram>> = {
       ],
       edges: [{ label: 'parse' }, { label: 'score' }],
     },
-    pantauanggaran: {
+    statuswahd: {
       nodes: [
-        { label: 'Procurement records', note: '3M+ rows, typo-ridden package names' },
-        { label: 'PostgreSQL + PostGIS', note: 'Materialized views, GIN + trigram indexes, region_clusters' },
-        { label: 'API', note: 'Serves map GeoJSON and clusters, optional Redis cache' },
-        { label: 'Web app', note: 'Browse by region, agency, and risk cluster' },
+        { label: 'Video', note: 'Local file' },
+        { label: 'Web Worker', note: 'FFmpeg via WebAssembly' },
+        { label: 'H.264', note: '1080p at 29.97 fps' },
+        { label: 'WhatsApp', note: 'Optional delivery' },
       ],
-      edges: [{ label: 'pipeline' }, { label: 'views' }, { label: 'GeoJSON' }],
+      edges: [{ label: 'select' }, { label: 'encode' }, { label: 'send' }],
     },
   },
   id: {
@@ -84,14 +84,14 @@ export const caseDiagrams: Record<Locale, Record<FeaturedSlug, CaseDiagram>> = {
       ],
       edges: [{ label: 'parse' }, { label: 'skor' }],
     },
-    pantauanggaran: {
+    statuswahd: {
       nodes: [
-        { label: 'Record pengadaan', note: '3jt+ baris, nama paket penuh tipo' },
-        { label: 'PostgreSQL + PostGIS', note: 'Materialized view, indeks GIN + trigram, region_clusters' },
-        { label: 'API', note: 'Menyajikan GeoJSON peta dan klaster, cache Redis opsional' },
-        { label: 'Aplikasi web', note: 'Jelajah per wilayah, instansi, dan klaster risiko' },
+        { label: 'Video', note: 'Berkas lokal' },
+        { label: 'Web Worker', note: 'FFmpeg melalui WebAssembly' },
+        { label: 'H.264', note: '1080p pada 29,97 fps' },
+        { label: 'WhatsApp', note: 'Pengiriman opsional' },
       ],
-      edges: [{ label: 'pipeline' }, { label: 'view' }, { label: 'GeoJSON' }],
+      edges: [{ label: 'pilih' }, { label: 'kompres' }, { label: 'kirim' }],
     },
   },
 };

@@ -26,11 +26,9 @@ export const projectCopy = {
       focus:
         'Deterministic AST rule-checking for anti-AI-slop design, enforcing Apple Liquid Glass, Android 17 M3 Expressive, Windows 11 WinUI, and GNOME Libadwaita standards, strict touch targets (44pt/48dp), and semantic theme token validation.',
     },
-    pantauanggaran: {
-      summary:
-        'Public dashboard monitoring 3M+ government procurement records for anomalies — regional maps, agency rankings, risk clusters.',
-      focus:
-        'PostGIS materialized views for map geometry, GIN trigram full-text search, K-Means clustering with spatial-lag features (plus an ablation study), optional Redis cache with graceful degradation, CI with a real test gate.',
+    statuswahd: {
+      summary: 'A browser app for compressing 1080p videos for WhatsApp Status.',
+      focus: 'WebAssembly processes video on the device. Web Workers keep the interface responsive during compression.',
     },
     putraselamatmakmur: {
       summary:
@@ -74,11 +72,10 @@ export const projectCopy = {
       focus:
         'Aturan deterministik anti-AI-slop untuk Apple Liquid Glass, Android 17 M3 Expressive, Windows 11 WinUI, dan GNOME Libadwaita, penegakan hit-target ketat (44pt/48dp), dan validasi token tema semantik.',
     },
-    pantauanggaran: {
-      summary:
-        'Dashboard publik pemantau 3jt+ record pengadaan pemerintah untuk deteksi anomali — peta wilayah, ranking instansi, klaster risiko.',
+    statuswahd: {
+      summary: 'Aplikasi untuk mengompresi video 1080p bagi Status WhatsApp langsung di browser.',
       focus:
-        'Materialized view PostGIS untuk geometri peta, full-text search GIN trigram, K-Means dengan fitur spatial-lag (plus ablation study), cache Redis opsional yang degrade dengan aman, CI dengan test gate beneran.',
+        'WebAssembly memproses video di perangkat pengguna. Web Workers menjaga antarmuka tetap responsif selama kompresi.',
     },
     putraselamatmakmur: {
       summary:

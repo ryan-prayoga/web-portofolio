@@ -11,9 +11,9 @@
   const SITE_URL = 'https://ryanprayoga.dev';
   const PAGE_URL = SITE_URL;
   const OG_IMAGE = `${SITE_URL}/og-image.jpg`;
-  const TITLE = 'Ryan Prayoga — Fullstack Developer';
+  const TITLE = 'Ryan Prayoga — Full Stack Developer & Team Lead';
   const DESCRIPTION =
-    'Fullstack Developer — 4+ years shipping production web, mobile, and tooling systems for enterprise, government, and self-built products. Laravel, SvelteKit, Go, PostgreSQL.';
+    'Full Stack Developer & Team Lead — 4+ years shipping production web, mobile, and tooling systems for enterprise, government, and self-built products. Laravel, SvelteKit, Go, PostgreSQL.';
 
   const email = socials.find((s) => s.name === 'Email');
   const github = socials.find((s) => s.name === 'GitHub');
@@ -26,7 +26,7 @@
     url: SITE_URL,
     // Person.image = foto orangnya (rich result), bukan screenshot situs
     image: `${SITE_URL}/photo/ryan-700.jpg`,
-    jobTitle: 'Fullstack Developer',
+    jobTitle: 'Full Stack Developer & Team Lead',
     alumniOf: { '@type': 'CollegeOrUniversity', name: 'Universitas Pasundan' },
     address: { '@type': 'PostalAddress', addressLocality: 'Tangerang', addressCountry: 'ID' },
     sameAs: [github?.url, linkedin?.url].filter(Boolean),
