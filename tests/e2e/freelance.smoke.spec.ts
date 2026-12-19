@@ -11,13 +11,14 @@ test.describe('freelance landing page', () => {
 
     // Then
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Portofolio|Portfolio/);
+    await expect(page).toHaveTitle(/Website/);
     await expect(page.locator('main#top')).toBeVisible();
     await expect(page.locator('#why-us')).toBeVisible();
     await expect(page.locator('#services')).toBeVisible();
-    await expect(page.locator('#packages')).toBeVisible();
+    await expect(page.locator('#demos, a[href*="#demos"]')).toHaveCount(0);
+    await expect(page.locator('#packages')).toHaveCount(0);
     await expect(page.locator('#process')).toBeVisible();
-    await expect(page.locator('#revisions')).toBeVisible();
+    await expect(page.locator('#revisions')).toHaveCount(0);
     await expect(page.locator('#showcase')).toBeVisible();
     await expect(page.locator('#faq')).toBeVisible();
     await expect(page.locator('#contact')).toBeVisible();
@@ -109,7 +110,7 @@ test.describe('freelance landing page', () => {
 
     // Then the freelance page ships Indonesian markup and metadata
     expect(freelanceHtml).toContain('<html lang="id">');
-    expect(freelanceHtml).toContain('<title>Jasa Pembuatan Web Portofolio');
+    expect(freelanceHtml).toContain('<title>Jasa Pembuatan Website');
     expect(freelanceHtml).toContain('Konsultasi');
 
     // And the recruiter-facing portfolio stays English
@@ -163,18 +164,17 @@ test.describe('freelance landing page', () => {
     expect(doubled, `elements with both a sketch and a CSS border: ${doubled.join(' | ')}`).toEqual([]);
   });
 
-  test('prices every major request pack and links it to WhatsApp', async ({ page }) => {
+  test('offers consultation without publishing rates', async ({ page }) => {
     await page.goto('/freelance');
-
-    const packSection = page.locator('#revisions');
-    await expect(packSection).toContainText('Rp 400.000');
-    await expect(packSection).toContainText('Rp 900.000');
-    await expect(packSection).toContainText('Rp 1.500.000');
-
-    const packLinks = packSection.locator('a[href*="wa.me"]');
-    expect(await packLinks.count()).toBeGreaterThanOrEqual(3);
+    for (const label of ['Konsultasi gratis via WhatsApp', 'Free consultation on WhatsApp']) {
+      await expect(page.locator('main').getByText(label, { exact: true }).first()).toBeVisible();
+      await expect(page.locator('body')).not.toContainText(/Rp\s*\d|IDR/);
+      await expect(page.locator('script[type="application/ld+json"]').first()).not.toContainText(
+        /priceCurrency|priceRange|"price"/,
+      );
+      await page.locator('nav.freelance-nav .lang-btn').click();
+    }
   });
-
   test('mobile viewport: ensures zero horizontal overflow', async ({ page }) => {
     const viewports = [
       { name: 'iphone-se', width: 375, height: 667 },

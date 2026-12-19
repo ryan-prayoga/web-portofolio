@@ -2,7 +2,7 @@
   import { localeStore } from '$lib/stores/locale.svelte';
   import { uiCopy } from '$lib/data/uiCopy';
   import { profile } from '$lib/data/profile';
-  import { projects } from '$lib/data/projects';
+
   import { socials } from '$lib/data/socials';
   import { drawButton } from '$lib/actions/drawably';
   import SketchRevealAvatar from '$lib/components/sections/SketchRevealAvatar.svelte';
@@ -18,8 +18,8 @@
   const facts = $derived([
     { value: profile.experienceYears, label: t.facts.years, note: 'Enterprise & SaaS' },
     { value: profile.productionApps, label: t.facts.apps, note: 'Web, Mobile, APIs' },
-    { value: String(projects.length), label: t.facts.shipped, note: 'Rust, Go, Svelte, Swift' },
-    { value: 'Tangerang, ID', label: t.facts.based, note: 'WIB · UTC+7' },
+    { value: String(profile.teamSize), label: t.facts.teamSize, note: '2 FE · 2 BE · 1 lead' },
+    { value: '~40%', label: t.facts.latency, note: 'SQL · Redis' },
   ]);
 </script>
 
@@ -32,7 +32,9 @@
       <p class="mt-2 text-xl sm:text-2xl font-display font-semibold text-accent">{profile.role}</p>
       <p class="mt-5 max-w-prose leading-relaxed text-muted">{t.hero.positioning}</p>
 
-      <div class="no-print mt-8 flex flex-wrap items-center gap-4">
+      <p class="mt-4 font-mono text-xs leading-6">Go · TypeScript · SvelteKit · PostgreSQL · Flutter</p>
+      <p class="mt-1 text-muted text-sm">{profile.location} · WIB (UTC+7)</p>
+      <div class="no-print mt-6 flex flex-wrap items-center gap-4">
         <a
           href={locale === 'id' ? '/cv/cv-id.pdf' : '/cv/cv-en.pdf'}
           download
@@ -42,7 +44,9 @@
           {t.hero.downloadCv}
           <Icon name="arrowDown" size={13} />
         </a>
-        <a
+        <a href="#work" class="font-display text-lg text-accent underline underline-offset-4"
+          >{locale === 'id' ? 'Lihat proyek' : 'View work'}</a
+        ><a
           href={email?.url}
           use:drawButton={{ variant: 'outline', resketchOnHover: true }}
           class="hover:text-accent inline-flex items-center gap-2 px-5 py-2 font-display text-base transition-colors active:scale-95"

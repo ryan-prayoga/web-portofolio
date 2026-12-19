@@ -21,7 +21,7 @@
     <span>© 2026 {profile.name}</span>
     <span>{profile.location}</span>
     <a href="/freelance" class="hover:text-accent inline-flex items-center gap-1 transition-colors">
-      {localeStore.value === 'id' ? 'Jasa Web Portofolio' : 'Freelance Service'}
+      {localeStore.value === 'id' ? 'Jasa pembuatan website' : 'Web development services'}
       <Icon name="arrowUpRight" size={12} />
     </a>
     <a href="#top" onclick={toTop} class="no-print hover:text-accent inline-flex items-center gap-1">

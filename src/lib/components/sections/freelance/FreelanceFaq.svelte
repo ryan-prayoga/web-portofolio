@@ -18,12 +18,12 @@
 
   const faqWaMessage = $derived(
     locale === 'id'
-      ? 'Halo Ryan, saya mau tanya seputar pembuatan web portofolio...'
-      : 'Hi Ryan, I have a question regarding web portfolio development...',
+      ? 'Halo Ryan, saya mau tanya seputar pembuatan website usaha saya.'
+      : 'Hi Ryan, I have a question regarding a business website.',
   );
 </script>
 
-<section id="faq" class="relative mx-auto max-w-5xl px-6 py-16 sm:py-24">
+<section id="faq" class="relative mx-auto max-w-5xl px-6 py-12 sm:py-16">
   <SketchRule seed={128} class="text-ink/40 absolute inset-x-6 -top-1" />
   <div class="inline-block">
     <span
@@ -67,7 +67,7 @@
           </span>
         </button>
 
-        <div class="t-acc-panel">
+        <div class="t-acc-panel" aria-hidden={openIndex !== index}>
           <div class="t-acc-panel-inner">
             <div class="relative px-6 pt-4 pb-6 text-sm sm:text-base leading-relaxed text-muted">
               <SketchRule seed={135} class="text-ink/35 absolute inset-x-6 -top-1" />

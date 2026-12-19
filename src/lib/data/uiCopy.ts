@@ -18,7 +18,7 @@ export interface UiCopy {
     resketchHint: string;
     resketchTitle: string;
   };
-  facts: { years: string; apps: string; shipped: string; based: string };
+  facts: { years: string; apps: string; teamSize: string; latency: string };
   experience: { label: string; heading: string };
   work: {
     label: string;
@@ -29,8 +29,6 @@ export interface UiCopy {
     source: string;
     npm: string;
     clientTag: string;
-    moreLabel: string;
-    moreNote: string;
   };
   skills: { label: string; heading: string };
   education: { label: string; heading: string; languages: string };
@@ -57,30 +55,33 @@ export const uiCopy: Record<Locale, UiCopy> = {
     fig: 'fig.',
     hero: {
       positioning:
-        'I’ve spent 4+ years building web and mobile apps for government and business clients. At Traspac, I led a team of five across 3–5 concurrent projects.',
+        'I’ve spent 4+ years building web and mobile apps for government and business clients. At Traspac, I was promoted to lead a team of five across 3–5 concurrent projects.',
       downloadCv: 'Download CV',
       contact: 'Email me',
       photoAlt: 'Ryan Prayoga',
       sketchHintHover: 'hover to erase ✎',
       sketchHintTap: 'tap to erase ✎',
       sketchHintReset: 'tap to re-sketch ↺',
-      proofsLabel: 'Key production proofs',
+      proofsLabel: 'Career highlights',
       resketchHint: 'hover card to re-sketch ✎',
       resketchTitle: 'Hover to re-sketch frame',
     },
-    facts: { years: 'Years experience', apps: 'Production apps', shipped: 'Systems shipped', based: 'Based in' },
+    facts: {
+      years: 'Years of experience',
+      apps: 'Production apps',
+      teamSize: 'Team size',
+      latency: 'Lower API latency',
+    },
     experience: { label: 'Experience', heading: 'Where I have worked' },
     work: {
       label: 'Selected work',
-      heading: 'Featured projects, in depth',
-      intro: 'Every claim below is backed by code, tests, or a live deployment — not slideware.',
+      heading: 'Selected case studies',
+      intro: 'Explore the problems I tackled, the decisions I made and the software I shipped.',
       caseStudy: 'Read case study',
       visit: 'Visit live',
       source: 'Source',
       npm: 'View on npm',
       clientTag: 'Client work',
-      moreLabel: 'More projects',
-      moreNote: 'client delivery, desktop & civic platforms',
     },
     skills: { label: 'Skills', heading: 'What I work with' },
     education: { label: 'Education', heading: 'Education & languages', languages: 'Languages' },
@@ -117,30 +118,33 @@ export const uiCopy: Record<Locale, UiCopy> = {
     fig: 'gbr.',
     hero: {
       positioning:
-        'Selama 4+ tahun saya membangun aplikasi web dan mobile untuk instansi pemerintah dan perusahaan. Di Traspac, saya memimpin tim beranggotakan lima orang yang menangani 3–5 proyek sekaligus.',
+        'Selama 4+ tahun saya membangun aplikasi web dan mobile untuk instansi pemerintah dan perusahaan. Di Traspac, saya dipromosikan untuk memimpin tim beranggotakan lima orang yang menangani 3–5 proyek sekaligus.',
       downloadCv: 'Unduh CV',
       contact: 'Kirim email',
       photoAlt: 'Ryan Prayoga',
       sketchHintHover: 'sorot untuk hapus ✎',
       sketchHintTap: 'ketuk untuk hapus ✎',
       sketchHintReset: 'ketuk untuk sketsa ulang ↺',
-      proofsLabel: 'Bukti kerja production',
+      proofsLabel: 'Ringkasan pengalaman',
       resketchHint: 'sorot kartu untuk sketsa ulang ✎',
       resketchTitle: 'Sorot untuk sketsa ulang bingkai',
     },
-    facts: { years: 'Tahun pengalaman', apps: 'Aplikasi production', shipped: 'Sistem dirilis', based: 'Berbasis di' },
+    facts: {
+      years: 'Tahun pengalaman',
+      apps: 'Aplikasi dirilis',
+      teamSize: 'Anggota tim',
+      latency: 'Latensi API turun',
+    },
     experience: { label: 'Pengalaman', heading: 'Tempat saya bekerja' },
     work: {
       label: 'Karya pilihan',
-      heading: 'Proyek unggulan, mendalam',
-      intro: 'Semua klaim di bawah didukung kode, test, atau deployment live — bukan sekadar slide.',
-      caseStudy: 'Baca case study',
-      visit: 'Lihat live',
+      heading: 'Studi kasus proyek pilihan',
+      intro: 'Lihat masalah yang saya tangani, pilihan teknis saya, dan hasilnya.',
+      caseStudy: 'Baca studi kasus',
+      visit: 'Buka situs',
       source: 'Source',
       npm: 'Lihat di npm',
       clientTag: 'Kerja klien',
-      moreLabel: 'Proyek lainnya',
-      moreNote: 'proyek klien, desktop & platform civic',
     },
     skills: { label: 'Skill', heading: 'Yang saya pakai bekerja' },
     education: { label: 'Pendidikan', heading: 'Pendidikan & bahasa', languages: 'Bahasa' },
@@ -167,7 +171,7 @@ export const uiCopy: Record<Locale, UiCopy> = {
       decisions: 'Keputusan teknis',
       results: 'Hasil',
       stack: 'Stack',
-      visit: 'Lihat live',
+      visit: 'Buka situs',
       source: 'Source',
     },
   },

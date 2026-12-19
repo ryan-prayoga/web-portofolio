@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { iconNames, iconPaths, type IconName } from '../../src/lib/data/icons';
 import { freelanceCopy } from '../../src/lib/data/freelanceCopy';
-import { businessShowcases, faqItems, pricingPackages } from '../../src/lib/data/freelanceData';
+import { businessShowcases, faqItems } from '../../src/lib/data/freelanceData';
 import { locales } from '../../src/lib/data/uiCopy';
 
 const collectStrings = (value: unknown, found: string[] = []): string[] => {
@@ -75,10 +75,10 @@ describe('freelance copy stays free of emoji', () => {
   const isDecorativeGlyph = (text: string) =>
     pictographs.test(text) || arrows.test(text) || variationSelector.test(text);
 
-  it('has no emoji or arrow glyphs in copy, packages, FAQ, or showcase data', () => {
+  it('has no emoji or arrow glyphs in copy, FAQ, or showcase data', () => {
     const strings = [
       ...collectStrings(freelanceCopy),
-      ...collectStrings(pricingPackages),
+
       ...collectStrings(faqItems),
       ...collectStrings(businessShowcases),
     ];

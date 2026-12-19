@@ -651,7 +651,7 @@
   }
 
   onMount(() => {
-    const coarseMedia = window.matchMedia('(pointer: coarse)');
+    const coarseMedia = window.matchMedia('(pointer: coarse), (hover: none), (max-width: 639px)');
     const reducedMedia = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     isCoarse = coarseMedia.matches;

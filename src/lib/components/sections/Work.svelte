@@ -12,7 +12,6 @@
   const t = $derived(uiCopy[localeStore.value]);
   const copy = $derived(projectCopy[localeStore.value]);
   const featured = portfolioProjects.filter((project) => project.featured);
-  const others = portfolioProjects.filter((project) => !project.featured);
 </script>
 
 <section id="work" class="mx-auto max-w-5xl px-6 py-14" aria-labelledby="work-heading">
@@ -109,45 +108,6 @@
           </div>
         {/if}
       </article>
-    {/each}
-  </div>
-
-  <div class="mt-16 flex items-center justify-between" use:reveal>
-    <p class="text-muted font-display text-sm font-semibold">{t.work.moreLabel}</p>
-    <span class="text-muted/60 hidden font-display text-xs sm:inline">{t.work.moreNote}</span>
-  </div>
-
-  <div class="mt-4 grid gap-4 sm:grid-cols-2" use:reveal>
-    {#each others as project (project.slug)}
-      <a
-        href={project.destination.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        use:drawCard={{ resketchOnHover: true }}
-        class="group flex min-w-0 flex-col p-6 transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] hover:-translate-y-0.5"
-      >
-        <p class="text-muted font-display text-sm">{project.category} / {project.year}</p>
-        <h3 class="group-hover:text-accent mt-2 font-semibold tracking-tight transition-colors">
-          {project.name}
-          <span
-            class="text-muted group-hover:text-accent ml-1 inline-flex items-center text-sm transition-transform duration-[var(--duration-fast)] ease-[var(--ease-smooth-out)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            aria-hidden="true"
-          >
-            <Icon name="arrowUpRight" size={13} />
-          </span>
-          <span class="sr-only">
-            ({project.destination.kind === 'source' ? t.work.source : t.work.visit})
-          </span>
-        </h3>
-        <p class="text-muted mt-2 leading-relaxed">{copy[project.slug].summary}</p>
-        <ul class="mt-4 flex flex-wrap gap-2">
-          {#each project.stack as tech (tech)}
-            <li use:drawBadge={{ variant: 'outline' }} class="px-3 py-1 font-display text-sm text-muted">
-              {tech}
-            </li>
-          {/each}
-        </ul>
-      </a>
     {/each}
   </div>
 </section>

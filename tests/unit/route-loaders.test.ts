@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GET } from '../../src/routes/sitemap.xml/+server';
 import { entries, load } from '../../src/routes/work/[slug]/+page';
-import { featuredProjects, projects } from '../../src/lib/data/projects';
+import { featuredProjects } from '../../src/lib/data/projects';
 
 const asLoadEvent = (slug: string) => ({ params: { slug } }) as never;
 
@@ -35,16 +35,9 @@ describe('sitemap.xml endpoint', () => {
     }
   });
 
-  it('never advertises a non-featured project that has no case study page', async () => {
+  it('omits retired projects', async () => {
     const xml = await (await GET({} as never)).text();
-    const nonFeatured = projects.filter(
-      (project) => !featuredProjects.some((featured) => featured.slug === project.slug),
-    );
-
-    expect(nonFeatured.length).toBeGreaterThan(0);
-    for (const project of nonFeatured) {
-      expect(xml).not.toContain(`/work/${project.slug}<`);
-    }
+    expect(xml).not.toMatch(/jedug|openrowdb|komikreader/);
   });
 });
 
@@ -68,17 +61,7 @@ describe('work/[slug] page loader', () => {
     }
   });
 
-  it('throws a 404 for a project that exists but is not featured', () => {
-    const nonFeatured = projects.find(
-      (project) => !featuredProjects.some((featured) => featured.slug === project.slug),
-    );
-    expect(nonFeatured).toBeDefined();
-
-    try {
-      load(asLoadEvent(nonFeatured!.slug));
-      throw new Error('expected a 404');
-    } catch (thrown) {
-      expect((thrown as { status: number }).status).toBe(404);
-    }
+  it.each(['jedug', 'openrowdb', 'komikreader'])('rejects retired project %s', (slug) => {
+    expect(() => load(asLoadEvent(slug))).toThrowError(expect.objectContaining({ status: 404 }));
   });
 });

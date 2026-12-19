@@ -18,7 +18,7 @@ function productionInput(): PortfolioContractInput {
     caseStudies: Object.fromEntries(
       Object.entries(caseStudies).map(([locale, entries]) => [locale, Object.keys(entries)]),
     ),
-    featuredCount: 4,
+    featuredCount: 5,
     assets,
   };
 }
@@ -74,8 +74,8 @@ describe('portfolio content contract', () => {
     const errors = portfolioContractErrors(input);
 
     // Then
-    expect(projects).toHaveLength(8);
-    expect(projects.filter((project) => project.featured)).toHaveLength(4);
+    expect(projects).toHaveLength(5);
+    expect(projects.filter((project) => project.featured)).toHaveLength(5);
     expect(locales).toEqual(['en', 'id']);
     expect(errors).toEqual([]);
   });
@@ -110,7 +110,7 @@ describe('portfolio content contract', () => {
           },
         ],
       }),
-      message: 'duplicate project slug: whatsappdesk',
+      message: 'duplicate project slug: kasbadminton',
     },
     {
       name: 'invalid destination',
@@ -140,7 +140,7 @@ describe('portfolio content contract', () => {
           project.slug === 'nativedesign' ? { ...project, featured: false } : project,
         ),
       }),
-      message: 'expected exactly 4 featured projects; found 3',
+      message: 'expected exactly 5 featured projects; found 4',
     },
     {
       name: 'missing case study',

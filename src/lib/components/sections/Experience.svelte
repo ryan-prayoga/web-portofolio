@@ -46,12 +46,44 @@
     </div>
   </div>
 
+  <details class="my-7 max-w-3xl border-l-2 border-accent pl-5 leading-relaxed">
+    <summary class="cursor-pointer font-display text-accent text-xl"
+      >{localeStore.value === 'id'
+        ? 'Dari developer ke Team Lead di Traspac · September 2024'
+        : 'Promoted to Team Lead at Traspac · September 2024'}</summary
+    >
+    {#if localeStore.value === 'id'}
+      <p class="mt-3">
+        Saat menangani 3–5 proyek pemerintah sekaligus, saya harus membagi waktu dua developer frontend dan dua backend.
+        Di setiap sprint mingguan, saya menyesuaikan prioritas dengan kapasitas tim dan menjelaskan perkembangan proyek
+        kepada pemangku kepentingan.
+      </p>
+      <p class="mt-3">
+        Saya memperkenalkan standar kode dan sesi review, lalu mendampingi tiga engineer dalam pekerjaan teknis serta
+        presentasi demo. Salah satunya diangkat menjadi pegawai tetap dan satu lainnya naik jenjang.
+      </p>
+    {:else}
+      <p class="mt-3">
+        With 3–5 government projects running at once, I had to divide the time of two frontend and two backend
+        engineers. I adjusted weekly sprint priorities to team capacity and kept stakeholders informed about delivery.
+      </p>
+      <p class="mt-3">
+        I introduced code reviews and coding standards and coached three engineers on their technical work and project
+        demos. One moved from a contract to a permanent role and another earned a promotion.
+      </p>
+    {/if}
+  </details>
   <!-- Linimasa digambar tangan: rel vertikal + titik di ≥640px; di ponsel
        tiap peran dipisah garis pena supaya tidak berebut dengan garis margin. -->
   <div class="mt-10">
     {#each roles as role, index (role.title)}
       {@const current = isCurrent(role.period)}
       {@const last = index === roles.length - 1}
+      {#if role.company !== roles[index - 1]?.company}
+        <h3 class="font-display text-2xl mb-5">
+          {role.company} <span class="text-muted text-lg">· {role.location}</span>
+        </h3>
+      {/if}
       {#if index > 0}
         <SketchRule seed={61 + index} class="text-ink/45 mb-8 sm:hidden" />
       {/if}
@@ -74,8 +106,8 @@
         </div>
 
         <div class="mt-3 min-w-0 sm:mt-0 {last ? '' : 'pb-10 sm:pb-12'}">
-          <h3 class="text-xl font-semibold tracking-tight">{role.title}</h3>
-          <p class="text-muted mt-0.5 text-sm sm:text-base font-display">{role.company} — {role.location}</p>
+          <h4 class="text-xl font-semibold tracking-tight">{role.title}</h4>
+
           <p class="mt-3.5 max-w-prose leading-relaxed">{role.summary}</p>
           <ul class="mt-4 space-y-2.5">
             {#each role.bullets as bullet, bulletIndex (bullet)}

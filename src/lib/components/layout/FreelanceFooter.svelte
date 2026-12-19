@@ -7,7 +7,6 @@
   import SketchRule from '$lib/components/ui/SketchRule.svelte';
 
   const t = $derived(freelanceCopy[localeStore.value]);
-  const locale = $derived(localeStore.value);
 
   function toTop(event: Event) {
     event.preventDefault();
@@ -15,11 +14,7 @@
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
   }
 
-  const defaultWaMessage = $derived(
-    locale === 'id'
-      ? 'Halo Ryan, saya ingin konsultasi pembuatan web portofolio profesional.'
-      : 'Hi Ryan, I would like to consult about building a custom web portfolio.',
-  );
+  const defaultWaMessage = $derived(t.message);
 </script>
 
 <footer class="relative text-muted mx-auto max-w-5xl px-6 py-12 font-display text-sm">
@@ -40,11 +35,10 @@
         {t.footer.linksHeading}
       </span>
       <ul class="flex flex-col gap-2">
+        <li><a href="#showcase">{t.nav.showcase}</a></li>
         <li><a href="#services" class="hover:text-accent transition-colors">{t.nav.services}</a></li>
         <li><a href="#why-us" class="hover:text-accent transition-colors">{t.nav.whyUs}</a></li>
-        <li><a href="#packages" class="hover:text-accent transition-colors">{t.nav.packages}</a></li>
         <li><a href="#process" class="hover:text-accent transition-colors">{t.nav.process}</a></li>
-        <li><a href="#revisions" class="hover:text-accent transition-colors">{t.nav.revisions}</a></li>
         <li><a href="#faq" class="hover:text-accent transition-colors">{t.nav.faq}</a></li>
       </ul>
     </div>

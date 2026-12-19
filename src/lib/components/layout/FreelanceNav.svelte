@@ -14,12 +14,10 @@
   const locale = $derived(localeStore.value);
 
   const navItems = $derived([
+    { label: t.nav.showcase, href: '#showcase' },
     { label: t.nav.services, href: '#services' },
     { label: t.nav.whyUs, href: '#why-us' },
-    { label: t.nav.packages, href: '#packages' },
     { label: t.nav.process, href: '#process' },
-    { label: t.nav.revisions, href: '#revisions' },
-    { label: t.nav.showcase, href: '#showcase' },
     { label: t.nav.faq, href: '#faq' },
   ]);
 
@@ -126,11 +124,7 @@
     };
   }
 
-  const defaultWaMessage = $derived(
-    locale === 'id'
-      ? 'Halo Ryan, saya ingin konsultasi pembuatan web portofolio profesional.'
-      : 'Hi Ryan, I would like to consult about building a custom web portfolio.',
-  );
+  const defaultWaMessage = $derived(t.message);
 </script>
 
 <nav class="freelance-nav bg-paper fixed inset-x-0 top-0 z-60 flex items-center justify-between gap-4 px-6 py-3">
@@ -167,7 +161,7 @@
     <a
       href={FREELANCE_CONFIG.mainPortfolioUrl}
       class="text-muted hover:text-accent hidden font-display text-sm transition-colors min-[1280px]:inline-flex items-center gap-1"
-      title="Lihat Portofolio Developer Utama"
+      title={t.nav.personalPortfolio}
     >
       {t.nav.personalPortfolio}
       <Icon name="arrowUpRight" size={12} />
@@ -235,7 +229,7 @@
     aria-label="Freelance navigation menu"
   >
     <div class="flex flex-col gap-6">
-      <span class="text-muted font-display text-sm font-semibold">// Navigasi Freelance</span>
+      <span class="text-muted font-display text-sm font-semibold">{locale === 'id' ? 'Navigasi' : 'Navigation'}</span>
       {#each navItems as item (item.href)}
         <a
           href={item.href}

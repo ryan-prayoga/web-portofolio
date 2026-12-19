@@ -13,24 +13,7 @@ type ProjectCatalogEntry = {
   readonly thumbnail?: string;
 };
 
-/**
- * Katalog terkurasi hasil survey seluruh repo:
- * 4 featured (case study penuh) + 4 grid.
- * Menampilkan spektrum keahlian penuh: Systems/Rust, Realtime SaaS Go,
- * AI Agent Tooling, Big Data Civic Tech, dan Client Delivery.
- */
 export const projects = [
-  {
-    name: 'WhatsApp Desk (Rust)',
-    slug: 'whatsappdesk',
-    featured: true,
-    tags: ['Rust', 'Tauri v2', 'Systems', 'Multi-Platform'],
-    stack: ['Rust', 'Tauri v2', 'WebKit', 'macOS', 'Windows', 'Linux'],
-    year: '2026',
-    category: 'Systems & Desktop',
-    destination: { kind: 'source', href: 'https://github.com/ryan-prayoga/whatsapp-desktop-rust' },
-    thumbnail: '/v3/projects/whatsappdesk.webp',
-  },
   {
     name: 'Kas Badminton',
     slug: 'kasbadminton',
@@ -41,6 +24,28 @@ export const projects = [
     category: 'Production SaaS',
     destination: { kind: 'site', href: 'https://kasbadminton.com' },
     thumbnail: '/v3/projects/kasbadminton.webp',
+  },
+  {
+    name: 'Putra Selamat Makmur',
+    slug: 'putraselamatmakmur',
+    featured: true,
+    tags: ['Client Work', 'SEO', 'Company Profile'],
+    stack: ['SvelteKit', 'Tailwind', 'Go', 'Caddy'],
+    year: '2026',
+    category: 'Client Delivery',
+    destination: { kind: 'site', href: 'https://putraselamatmakmur.com' },
+    thumbnail: '/v3/projects/putraselamatmakmur.webp',
+  },
+  {
+    name: 'WhatsApp Desk (Rust)',
+    slug: 'whatsappdesk',
+    featured: true,
+    tags: ['Rust', 'Tauri v2', 'Systems', 'Multi-Platform'],
+    stack: ['Rust', 'Tauri v2', 'WebKit', 'macOS', 'Windows', 'Linux'],
+    year: '2026',
+    category: 'Systems & Desktop',
+    destination: { kind: 'source', href: 'https://github.com/ryan-prayoga/whatsapp-desktop-rust' },
+    thumbnail: '/v3/projects/whatsappdesk.webp',
   },
   {
     name: 'native-design',
@@ -63,50 +68,6 @@ export const projects = [
     category: 'Video Processing',
     destination: { kind: 'site', href: 'https://statuswahd.ryanprayoga.dev' },
     thumbnail: '/v3/projects/statuswahd.webp',
-  },
-  {
-    name: 'Putra Selamat Makmur',
-    slug: 'putraselamatmakmur',
-    featured: false,
-    tags: ['Client Work', 'SEO', 'Company Profile'],
-    stack: ['SvelteKit', 'Tailwind', 'Go', 'Caddy'],
-    year: '2026',
-    category: 'Client Delivery',
-    destination: { kind: 'site', href: 'https://putraselamatmakmur.com' },
-    thumbnail: '/v3/projects/putraselamatmakmur.webp',
-  },
-  {
-    name: 'OpenRowDB',
-    slug: 'openrowdb',
-    featured: false,
-    tags: ['macOS', 'Native', 'Open Source'],
-    stack: ['Swift', 'SwiftUI', 'PostgreSQL', 'MySQL'],
-    year: '2026',
-    category: 'Developer Tooling',
-    destination: { kind: 'source', href: 'https://github.com/ryan-prayoga/openrowdb' },
-    thumbnail: '/v3/projects/openrowdb.webp',
-  },
-  {
-    name: 'JEDUG',
-    slug: 'jedug',
-    featured: false,
-    tags: ['Civic Tech', 'SSE', 'Web Push'],
-    stack: ['Go Fiber', 'SvelteKit', 'PostgreSQL', 'PostGIS', 'MapLibre'],
-    year: '2026',
-    category: 'Civic Tech',
-    destination: { kind: 'site', href: 'https://jedug.id' },
-    thumbnail: '/v3/projects/jedug.webp',
-  },
-  {
-    name: 'Komik Reader',
-    slug: 'komikreader',
-    featured: false,
-    tags: ['PWA', 'Self-Hosted', 'CI/CD'],
-    stack: ['SvelteKit', 'SQLite', 'Playwright', 'Docker'],
-    year: '2026',
-    category: 'Media Product',
-    destination: { kind: 'source', href: 'https://github.com/ryan-prayoga/komik-reader' },
-    thumbnail: '/v3/projects/komikreader.webp',
   },
 ] as const satisfies readonly ProjectCatalogEntry[];
 

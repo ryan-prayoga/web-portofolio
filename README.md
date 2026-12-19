@@ -27,13 +27,28 @@ Semua konten hidup di `src/lib/data/` dan dijaga kontrak:
 | `profile.ts`           | Identitas — WAJIB konsisten dengan CV ATS          |
 | `experience.ts`        | Riwayat kerja + bullet dampak (EN/ID)              |
 | `skills.ts`            | Matrix skill mengikuti struktur CV                 |
-| `projects.ts`          | Katalog 8 project terkurasi, 4 `featured`          |
+| `projects.ts`          | Lima proyek pilihan dengan studi kasus             |
 | `projectCopy.ts`       | Ringkasan per project (EN/ID)                      |
 | `caseStudies.ts`       | Case study penuh untuk project featured (EN/ID)    |
 | `portfolioContract.ts` | Invariant: featured, case study lengkap, aset utuh |
 
 Drift (slug hilang, thumbnail hilang, case study bolong) gagal di
 `npm run test:unit`, bukan di production.
+
+## Freelance dan pengukuran
+
+Halaman `/freelance` menawarkan konsultasi gratis lewat WhatsApp. Konten dan kontak ada di
+`freelanceCopy.ts` dan `freelanceData.ts`.
+
+Klik tautan menambahkan event `cv_download`, `linkedin_click`, `case_study_open`
+atau `whatsapp_click` ke `window.dataLayer`. Setiap event membawa `source`, `section`, dan
+`destination` tanpa teks pesan atau isi formulir. Antrean hanya hidup di halaman yang dibuka.
+Tidak ada pengiriman ke layanan analitik eksternal. Klik WhatsApp menunjukkan niat menghubungi,
+dan status percakapan perlu dikonfirmasi di WhatsApp.
+
+## CV
+
+Jalankan `node scripts/render-cv-pdf.mjs` dengan Node 24.4.1 dan Chromium Playwright untuk memperbarui kedua PDF di `static/cv` dari data profil, pengalaman, dan proyek.
 
 ## Development
 

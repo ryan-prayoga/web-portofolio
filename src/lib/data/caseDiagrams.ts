@@ -25,6 +25,14 @@ export interface CaseDiagram {
  */
 export const caseDiagrams: Record<Locale, Record<FeaturedSlug, CaseDiagram>> = {
   en: {
+    putraselamatmakmur: {
+      nodes: [
+        { label: 'Customer', note: 'Find a forklift service' },
+        { label: 'SvelteKit', note: 'Browse the catalogue' },
+        { label: 'WhatsApp', note: 'Contact the service team' },
+      ],
+      edges: [{ label: 'visit' }, { label: 'enquire' }],
+    },
     whatsappdesk: {
       nodes: [
         { label: 'OS WebView', note: 'WebKit · WebView2 · WebKitGTK, no bundled browser' },
@@ -60,6 +68,14 @@ export const caseDiagrams: Record<Locale, Record<FeaturedSlug, CaseDiagram>> = {
     },
   },
   id: {
+    putraselamatmakmur: {
+      nodes: [
+        { label: 'Pelanggan', note: 'Mencari jasa forklift' },
+        { label: 'SvelteKit', note: 'Melihat katalog' },
+        { label: 'WhatsApp', note: 'Menghubungi tim servis' },
+      ],
+      edges: [{ label: 'buka' }, { label: 'tanya' }],
+    },
     whatsappdesk: {
       nodes: [
         { label: 'WebView OS', note: 'WebKit · WebView2 · WebKitGTK, tanpa browser bawaan' },

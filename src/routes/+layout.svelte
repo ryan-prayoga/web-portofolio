@@ -24,8 +24,34 @@
     localeStore.setRouteDefault(defaultLocaleFor(page.url));
   });
 
+  // Only send event names and public paths to the local analytics queue.
+  // Do not include form fields, message text or query strings.
+  function recordClick(event: MouseEvent) {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest('a');
+    if (!link) return;
+    const action =
+      link.hostname === 'wa.me'
+        ? 'whatsapp_click'
+        : link.hostname.endsWith('linkedin.com')
+          ? 'linkedin_click'
+          : link.pathname.startsWith('/cv/')
+            ? 'cv_download'
+            : link.pathname.startsWith('/work/')
+              ? 'case_study_open'
+              : null;
+    if (!action) return;
+    const analytics = window as Window & { dataLayer?: Record<string, string>[] };
+    (analytics.dataLayer ??= []).push({
+      event: action,
+      source: location.pathname,
+      section: link.closest('section')?.id || link.closest('header,nav,footer')?.tagName.toLowerCase() || 'main',
+      destination: link.origin === location.origin ? link.pathname : link.hostname,
+    });
+  }
   onMount(() => {
     localeStore.init();
+    document.addEventListener('click', recordClick, true);
     document.documentElement.classList.add('hydrated');
 
     const cleanupLenis = initLenis();
@@ -35,6 +61,7 @@
     if (enableTestTeardown) window.addEventListener('portfolio:test-teardown', teardownApp, { once: true });
 
     return () => {
+      document.removeEventListener('click', recordClick, true);
       cleanupLenis?.();
       if (enableTestTeardown) window.removeEventListener('portfolio:test-teardown', teardownApp);
     };

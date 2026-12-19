@@ -12,7 +12,7 @@
 
 /* ═══════════════════════════════════════════════
    SELF-HOSTED FONTS — The Engineering Sketchbook
-   - Patrick Hand: Natural handwritten architectural/pencil font (headings, body, sketch notes)
+   - Patrick Hand: Natural handwritten architectural/pencil font (headings, sketch notes)
    - JetBrains Mono: Developer monospace (title-block labels, durations, technical metrics)
    ═══════════════════════════════════════════════ */
 @font-face {
@@ -44,7 +44,7 @@
   /* Kertas foto cetak yang ditempel ke halaman (TapedPhoto) */
   --color-print: #ffffff;
 
-  --font-sans: 'Patrick Hand', cursive, system-ui, -apple-system, sans-serif;
+  --font-sans: system-ui, -apple-system, sans-serif;
   --font-display: 'Patrick Hand', cursive, sans-serif;
   --font-hand: 'Patrick Hand', cursive, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;

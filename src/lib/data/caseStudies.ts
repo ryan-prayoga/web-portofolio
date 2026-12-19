@@ -9,19 +9,38 @@ export interface CaseStudy {
 }
 
 /**
- * Case study penuh untuk 4 project featured. Semua klaim bersumber dari
+ * Case study penuh untuk 5 project featured. Semua klaim bersumber dari
  * kode, CI, README, dan metrik produksi nyata.
  */
 export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
   en: {
-    whatsappdesk: {
+    putraselamatmakmur: {
       problem:
-        'Official WhatsApp Desktop consumes 750MB–1.5GB RAM through bundled Chromium and Node.js (Electron), drains laptop battery, and lacks basic workplace privacy or power-user controls.',
+        'Customers needed to find the right forklift service and contact the team. Staff also needed to manage dispatch and invoices.',
+      role: 'I scoped the project with the client and built the public site, internal tools and production deployment.',
+      decisions: [
+        {
+          title: 'Start with the service',
+          body: 'I grouped the service catalogue around customer needs and linked enquiries directly to WhatsApp.',
+        },
+        {
+          title: 'Separate customer and staff workflows',
+          body: 'I used SvelteKit for the public pages and Go for internal dispatch and invoicing. Caddy routes requests on a Linux VPS.',
+        },
+        {
+          title: 'Make the business discoverable',
+          body: 'I added structured business data and local service information to the public pages.',
+        },
+      ],
+      results: ['A live service catalogue with WhatsApp enquiries', 'Internal tools for dispatch and invoicing'],
+    },
+    whatsappdesk: {
+      problem: 'I wanted desktop shortcuts and a way to hide chat content while sharing my screen.',
       role: 'Creator & Systems Engineer: Rust backend, Tauri v2 configuration, native OS integration, and cross-platform release pipeline.',
       decisions: [
         {
-          title: 'Zero-GC native runtime via Rust & Tauri v2',
-          body: 'Leveraged native operating system WebViews (Apple WebKit on macOS, Edge WebView2 on Windows, WebKitGTK on Linux) instead of bundling an entire browser. Memory consumption dropped by over 90% with zero garbage collection spikes.',
+          title: 'Rust & Tauri v2',
+          body: 'Leveraged native operating system WebViews (Apple WebKit on macOS, Edge WebView2 on Windows, WebKitGTK on Linux) instead of bundling an entire browser.',
         },
         {
           title: 'Encrypted blob stream interception',
@@ -37,10 +56,7 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         },
       ],
       results: [
-        '~18–30MB idle RAM consumption vs 1.5GB on Electron',
-        '3–5MB installer size vs 900MB official desktop installer',
         'Signed multi-platform releases on GitHub (v0.2.8): macOS universal/arm64 (.dmg), Windows (.exe/.msi), Linux (.deb/.AppImage/.rpm)',
-        'Sub-0.3s cold start with instant window focus',
       ],
     },
     kasbadminton: {
@@ -50,7 +66,7 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
       decisions: [
         {
           title: 'Single binary delivery with go:embed',
-          body: 'Compiled SvelteKit static SPA directly into the Go binary using go:embed. Zero Node.js runtime on the VPS, instant sub-millisecond cold start, and idle RAM footprint below 16MB.',
+          body: 'Compiled SvelteKit static SPA directly into the Go binary using go:embed. The VPS runs one executable without a separate Node.js runtime.',
         },
         {
           title: 'Realtime session sync via Server-Sent Events (SSE)',
@@ -62,14 +78,13 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         },
         {
           title: 'Domain-driven idempotent debt reconciliation',
-          body: 'Structured transactional balance state machines (player_balances) with goose migrations, ensuring debt recalculations remain 100% idempotent across repeated runs.',
+          body: 'Structured transactional balance state machines (player_balances) with goose migrations, so that running the same reconciliation twice does not duplicate a charge.',
         },
       ],
       results: [
         'Live and actively used in weekly production at kasbadminton.com',
         'Native arm64 automated CI/CD deployment with /healthz verification',
-        '99+ domain logic tests guaranteeing zero accounting discrepancies',
-        'Zero runtime memory leaks and instant responsiveness on low-end devices',
+        '99+ domain tests covering business rules and balance calculations',
       ],
     },
     nativedesign: {
@@ -130,14 +145,33 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
     },
   },
   id: {
-    whatsappdesk: {
+    putraselamatmakmur: {
       problem:
-        'WhatsApp Desktop resmi memakan RAM 750MB–1.5GB melalui Chromium dan Node.js bawaan (Electron), boros baterai, dan minim fitur privasi atau kontrol keyboard tingkat lanjut.',
+        'Pelanggan perlu menemukan layanan forklift yang cocok dan menghubungi teknisi. Tim operasional juga perlu mengatur penugasan dan tagihan.',
+      role: 'Saya menyusun kebutuhan bersama klien, membangun situs dan aplikasi internal, lalu menjalankannya di server.',
+      decisions: [
+        {
+          title: 'Mulai dari kebutuhan pelanggan',
+          body: 'Saya menyusun katalog berdasarkan layanan dan menghubungkan setiap permintaan ke WhatsApp.',
+        },
+        {
+          title: 'Pisahkan alur pelanggan dan staf',
+          body: 'Saya memakai SvelteKit untuk halaman publik dan Go untuk penugasan serta tagihan. Caddy mengarahkan permintaan di VPS Linux.',
+        },
+        {
+          title: 'Permudah pencarian lokal',
+          body: 'Saya menambahkan data terstruktur dan informasi wilayah layanan di halaman publik.',
+        },
+      ],
+      results: ['Katalog layanan aktif dengan kontak WhatsApp', 'Aplikasi internal untuk penugasan dan tagihan'],
+    },
+    whatsappdesk: {
+      problem: 'Saya ingin memakai pintasan desktop dan menyamarkan isi percakapan saat berbagi layar.',
       role: 'Creator & Systems Engineer: backend Rust, konfigurasi Tauri v2, integrasi native OS, dan pipeline rilis multi-platform.',
       decisions: [
         {
-          title: 'Runtime native zero-GC lewat Rust & Tauri v2',
-          body: 'Memanfaatkan engine WebView bawaan OS (WebKit di macOS, WebView2 di Windows, WebKitGTK di Linux) tanpa menyertakan seluruh browser. Konsumsi RAM turun lebih dari 90% tanpa latency spike dari garbage collector.',
+          title: 'Rust & Tauri v2',
+          body: 'Memanfaatkan engine WebView bawaan OS (WebKit di macOS, WebView2 di Windows, WebKitGTK di Linux) tanpa menyertakan seluruh browser.',
         },
         {
           title: 'Pencegatan stream unduhan berkas terenkripsi',
@@ -153,10 +187,7 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         },
       ],
       results: [
-        'Konsumsi RAM idle hanya ~18–30MB vs 1.5GB pada Electron',
-        'Ukuran installer hanya 3–5MB vs 900MB aplikasi desktop resmi',
         'Rilis resmi multi-platform di GitHub (v0.2.8): macOS universal (.dmg), Windows (.exe/.msi), Linux (.deb/.AppImage/.rpm)',
-        'Cold start di bawah 0.3 detik dengan fokus jendela instan',
       ],
     },
     kasbadminton: {
@@ -166,7 +197,7 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
       decisions: [
         {
           title: 'Distribusi single binary lewat go:embed',
-          body: 'Mengompilasi SPA SvelteKit static langsung ke dalam binary Go menggunakan go:embed. Zero runtime Node.js di VPS, cold start hitungan milidetik, dan konsumsi RAM idle di bawah 16MB.',
+          body: 'Mengompilasi SPA SvelteKit static langsung ke dalam binary Go menggunakan go:embed. Di VPS, saya cukup menjalankan satu berkas tanpa perlu memasang Node.js.',
         },
         {
           title: 'Sinkronisasi realtime via Server-Sent Events (SSE)',
@@ -178,14 +209,13 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         },
         {
           title: 'Rekonsiliasi saldo utang idempoten berbasis domain',
-          body: 'Menyusun state machine saldo pemain (player_balances) dengan migrasi goose, menjamin rekonsiliasi keuangan tetap 100% konsisten meski diulang berkali-kali.',
+          body: 'Menyusun state machine saldo pemain (player_balances) dengan migrasi goose, agar rekonsiliasi berulang tidak menggandakan tagihan.',
         },
       ],
       results: [
         'Live dan aktif digunakan setiap pekan di kasbadminton.com',
         'Auto-deploy CI/CD arm64 native dengan verifikasi /healthz',
-        '99+ domain logic test menjamin nol selisih perhitungan kas',
-        'Bebas kebocoran memori dengan performa sangat enteng di HP apa pun',
+        'Lebih dari 99 pengujian logika bisnis, termasuk perhitungan kas',
       ],
     },
     nativedesign: {
