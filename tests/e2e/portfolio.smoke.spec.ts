@@ -191,3 +191,15 @@ test('notebook margin line: verifies hidden scrollbar, proportional scroll progr
   // Capture desktop screenshot
   await page.screenshot({ path: testInfo.outputPath('notebook-margin-desktop.png'), fullPage: false });
 });
+
+test('uses versioned CV links for the selected language', async ({ page }) => {
+  await page.goto('/');
+  for (const lang of ['en', 'id']) {
+    const links = page.locator('a[href^="/cv/"]');
+    expect(await links.count()).toBeGreaterThanOrEqual(3);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('href', new RegExp('^/cv/cv-' + lang + '[.]pdf[?]v=[a-f0-9]{12}$'));
+    }
+    if (lang === 'en') await page.locator('nav .lang-btn').first().click();
+  }
+});

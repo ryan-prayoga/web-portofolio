@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cvLinks } from '$lib/data/cvLinks';
   import { page } from '$app/state';
   import { fade } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
@@ -166,7 +167,7 @@
       <span class={locale === 'id' ? 'font-bold text-accent' : 'text-muted'}>ID</span>
     </button>
     <a
-      href={locale === 'id' ? '/cv/cv-id.pdf' : '/cv/cv-en.pdf'}
+      href={cvLinks[locale]}
       download
       use:drawButton={{ variant: 'outline', resketchOnHover: true }}
       class="nav-cv hidden sm:inline-flex min-h-[36px] cursor-pointer items-center justify-center !px-2.5 !py-1 font-display text-sm transition-colors text-ink hover:text-accent active:scale-95"
@@ -234,7 +235,7 @@
         </a>
       {/each}
       <a
-        href={locale === 'id' ? '/cv/cv-id.pdf' : '/cv/cv-en.pdf'}
+        href={cvLinks[locale]}
         download
         class="border-rule group text-accent flex items-baseline justify-between border-t border-b py-4 text-3xl font-display font-bold tracking-tight hover:opacity-85 transition-opacity active:scale-[0.99]"
       >

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cvLinks } from '$lib/data/cvLinks';
   import { onMount } from 'svelte';
   import { localeStore } from '$lib/stores/locale.svelte';
   import { uiCopy } from '$lib/data/uiCopy';
@@ -141,7 +142,7 @@
       LinkedIn <Icon name="arrowUpRight" size={13} />
     </a>
     <a
-      href={locale === 'id' ? '/cv/cv-id.pdf' : '/cv/cv-en.pdf'}
+      href={cvLinks[locale]}
       download
       use:drawButton={{ variant: 'outline', resketchOnHover: true }}
       class="text-ink hover:text-accent inline-flex items-center gap-1.5 px-4 py-2 font-display text-base transition-colors active:scale-95"

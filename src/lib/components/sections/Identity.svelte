@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { cvLinks } from '$lib/data/cvLinks';
   import { localeStore } from '$lib/stores/locale.svelte';
   import { uiCopy } from '$lib/data/uiCopy';
   import { profile } from '$lib/data/profile';
@@ -36,7 +37,7 @@
       <p class="mt-1 text-muted text-sm">{profile.location} · WIB (UTC+7)</p>
       <div class="no-print mt-6 flex flex-wrap items-center gap-4">
         <a
-          href={locale === 'id' ? '/cv/cv-id.pdf' : '/cv/cv-en.pdf'}
+          href={cvLinks[locale]}
           download
           use:drawButton={{ variant: 'solid', resketchOnHover: true }}
           class="bg-accent text-paper inline-flex items-center gap-2 px-5 py-2 font-display text-base transition-opacity hover:opacity-90"
