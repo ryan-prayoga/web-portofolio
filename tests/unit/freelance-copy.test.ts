@@ -23,7 +23,7 @@ describe('freelance copy & data contract', () => {
 
   it('keeps the consultation flow free of package prices', () => {
     expect(JSON.stringify([freelanceCopy, faqItems])).not.toMatch(/Rp\s*\d|IDR|priceCurrency/i);
-    expect(businessShowcases.map((s) => s.project.slug)).toEqual(['putraselamatmakmur', 'kasbadminton']);
+    expect(businessShowcases.map((s) => s.project.slug)).toEqual(['kasbadminton', 'putraselamatmakmur', 'statuswahd']);
   });
   it('provides bilingual FAQ items', () => {
     expect(faqItems.length).toBeGreaterThanOrEqual(4);

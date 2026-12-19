@@ -21,6 +21,14 @@ export function getWhatsAppUrl(text: string): string {
 
 export const businessShowcases = [
   {
+    project: projects.find((p) => p.slug === 'kasbadminton')!,
+    type: { id: 'Aplikasi komunitas olahraga', en: 'Sports club app' },
+    body: {
+      id: 'Pengurus bisa mencatat iuran, membagi biaya lapangan dan mengatur pertandingan. Anggota bisa mengecek saldo dan membayar lewat QRIS dari HP.',
+      en: 'Organisers track dues, split court fees and manage matches. Members can check their balance and pay via QRIS on their phones.',
+    },
+  },
+  {
     project: projects.find((p) => p.slug === 'putraselamatmakmur')!,
     type: { id: 'Website jasa forklift', en: 'Forklift services' },
     body: {
@@ -29,11 +37,11 @@ export const businessShowcases = [
     },
   },
   {
-    project: projects.find((p) => p.slug === 'kasbadminton')!,
-    type: { id: 'Aplikasi komunitas olahraga', en: 'Sports club app' },
+    project: projects.find((p) => p.slug === 'statuswahd')!,
+    type: { id: 'Aplikasi foto dan video', en: 'Photo and video app' },
     body: {
-      id: 'Pengurus bisa mencatat iuran, membagi biaya lapangan dan mengatur pertandingan. Anggota bisa mengecek saldo dan membayar lewat QRIS dari HP.',
-      en: 'Organisers track dues, split court fees and manage matches. Members can check their balance and pay via QRIS on their phones.',
+      id: 'Pemilik usaha bisa menyiapkan foto produk dan video promosi untuk Status WhatsApp langsung dari browser HP. Pilih file, lalu kirim hasil Full HD ke WhatsApp tanpa perlu membuat akun.',
+      en: 'Business owners can prepare product photos and promotional videos for WhatsApp Status in their phone browser. They can send the Full HD result to WhatsApp without creating an account.',
     },
   },
 ];

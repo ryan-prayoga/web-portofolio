@@ -10,6 +10,7 @@
 
   const locale = $derived(localeStore.value);
 
+  const heroWork = businessShowcases.find((item) => item.project.slug === 'putraselamatmakmur')!;
   const SITE_URL = 'https://freelance.ryanprayoga.dev';
   const OG_IMAGE = 'https://ryanprayoga.dev/og-image.jpg';
 
@@ -95,14 +96,13 @@
     ><Icon name="message" size={19} />{t.hero.cta}</a
   >
 {/snippet}
-{#snippet preview(index: number)}
-  {@const project = businessShowcases[index].project}
+{#snippet preview(project: (typeof businessShowcases)[number]['project'], hero = false)}
   <div class="group relative mr-4 mb-6">
-    <TapedPhoto tilt={index === 0 ? -2 : 2}>
+    <TapedPhoto tilt={project.slug === 'putraselamatmakmur' ? -2 : 2}>
       <img
         width="1100"
         height="688"
-        loading={index === 0 ? 'eager' : 'lazy'}
+        loading={hero ? 'eager' : 'lazy'}
         src={project.thumbnail}
         alt={project.name}
         class="w-full"
@@ -111,7 +111,7 @@
     <img
       width="390"
       height="800"
-      loading={index === 0 ? 'eager' : 'lazy'}
+      loading={hero ? 'eager' : 'lazy'}
       src="/v3/projects/{project.slug}-mobile.webp"
       alt="{project.name} · mobile"
       class="absolute -right-4 -bottom-6 w-[24%] rotate-3 rounded-xl border-4 border-[#242424] shadow-lg"
@@ -131,21 +131,21 @@
       </div>
     </div>
     <a href="#showcase" aria-label={t.hero.see}
-      >{@render preview(0)}<span class="font-display text-muted text-lg"
-        >Putra Selamat Makmur · {businessShowcases[0].type[locale]}</span
+      >{@render preview(heroWork.project, true)}<span class="font-display text-muted text-lg"
+        >{heroWork.project.name} · {heroWork.type[locale]}</span
       ></a
     >
   </header>
   <section id="showcase">
     <SketchRule seed={33} class="text-ink/40 mb-10" />
     <h2>{id ? 'Website dan aplikasi yang sudah digunakan' : 'Websites and apps in use'}</h2>
-    {#each [1, 0] as i (i)}{@const item = businessShowcases[i]}
+    {#each businessShowcases as item, i (item.project.slug)}
       <article class="grid gap-7 md:grid-cols-2 md:gap-14 items-center mt-12">
         <a
           href={item.project.destination.href}
           target="_blank"
           rel="noopener noreferrer"
-          class={i === 1 ? 'md:order-last' : ''}>{@render preview(i)}</a
+          class={i % 2 === 0 ? 'md:order-last' : ''}>{@render preview(item.project)}</a
         >
         <div>
           <p class="font-display text-lg text-accent">{item.type[locale]}</p>

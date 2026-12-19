@@ -132,6 +132,11 @@ test.describe('freelance landing page', () => {
 
     expect(hrefs.some((href) => href.includes('kasbadminton.com'))).toBe(true);
     expect(hrefs.some((href) => href.includes('putraselamatmakmur.com'))).toBe(true);
+    expect(hrefs).toContain('https://statuswahd.ryanprayoga.dev/');
+    const status = page.locator('#showcase article').filter({ hasText: 'Status WA HD' });
+    await expect(status).toHaveCount(1);
+    await expect(status.locator('a[href*="wa.me"]')).toHaveAttribute('href', /Status%20WA%20HD/);
+    await expect(status.locator('img')).toHaveCount(2);
     expect(hrefs.some((href) => href.includes('konveksipro'))).toBe(false);
   });
 
