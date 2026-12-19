@@ -27,7 +27,13 @@
     {#each entries as entry (entry.school)}
       <div class="p-6" use:reveal use:drawCard={{ resketchOnHover: true }}>
         <span class="text-accent font-display text-sm font-semibold">{formatNote(entry.note)}</span>
-        <h3 class="mt-2 font-semibold tracking-tight text-lg">{entry.program}</h3>
+        <h3 class="mt-2 font-semibold tracking-tight text-lg">
+          {locale === 'id'
+            ? entry.program
+            : entry === profile.education.university
+              ? 'Informatics Engineering (undergraduate)'
+              : 'Software Engineering'}
+        </h3>
         <p class="text-muted mt-1 font-display text-sm sm:text-base">{entry.school}</p>
       </div>
     {/each}
@@ -35,7 +41,9 @@
     <div class="p-6 sm:col-span-2" use:reveal use:drawCard={{ resketchOnHover: true }}>
       <p class="text-accent font-display text-sm font-semibold">{t.education.languages}</p>
       <p class="text-muted mt-2">
-        {profile.languages.map((language) => `${language.name} (${language.level})`).join(' · ')}
+        {locale === 'id'
+          ? 'Bahasa Indonesia (bahasa ibu) · Bahasa Inggris (percakapan)'
+          : profile.languages.map((language) => `${language.name} (${language.level})`).join(' · ')}
       </p>
     </div>
   </div>

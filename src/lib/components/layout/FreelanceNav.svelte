@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/state';
+
   import { fade } from 'svelte/transition';
   import { cubicOut } from 'svelte/easing';
   import Icon from '$lib/components/Icon.svelte';
@@ -10,6 +12,7 @@
   import ThemeToggle from '$lib/components/ThemeToggle.svelte';
   import SketchRule from '$lib/components/ui/SketchRule.svelte';
 
+  const home = $derived(page.params.service ? '/freelance' : '');
   const t = $derived(freelanceCopy[localeStore.value]);
   const locale = $derived(localeStore.value);
 
@@ -116,6 +119,11 @@
 
   function goTo(id: string) {
     return (event: Event) => {
+      if (home) {
+        menuOpen = false;
+        closeFocus = 'none';
+        return;
+      }
       event.preventDefault();
       const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       document.getElementById(id)?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
@@ -130,7 +138,7 @@
 <nav class="freelance-nav bg-paper fixed inset-x-0 top-0 z-60 flex items-center justify-between gap-4 px-6 py-3">
   <div class="flex items-center gap-3">
     <a
-      href="#top"
+      href={home + '#top'}
       class="brand font-display text-xl font-bold tracking-tight whitespace-nowrap"
       onclick={goTo('top')}
       aria-label="Ryan Prayoga Freelance"
@@ -148,7 +156,7 @@
   <div class="desktop-links hidden gap-3.5 xl:gap-5 min-[1120px]:flex">
     {#each navItems as item (item.href)}
       <a
-        href={item.href}
+        href={home + item.href}
         onclick={goTo(item.href.slice(1))}
         class="text-muted hover:text-accent font-display text-sm transition-colors"
       >
@@ -232,7 +240,7 @@
       <span class="text-muted font-display text-sm font-semibold">{locale === 'id' ? 'Navigasi' : 'Navigation'}</span>
       {#each navItems as item (item.href)}
         <a
-          href={item.href}
+          href={home + item.href}
           onclick={goTo(item.href.slice(1))}
           class="font-display hover:text-accent text-2xl font-medium tracking-tight transition-colors"
         >

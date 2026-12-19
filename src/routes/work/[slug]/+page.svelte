@@ -1,4 +1,6 @@
 <script lang="ts">
+  import CaseEnd from '$lib/components/sections/CaseEnd.svelte';
+  import Usage from '$lib/components/sections/Usage.svelte';
   import { localeStore } from '$lib/stores/locale.svelte';
   import { uiCopy } from '$lib/data/uiCopy';
   import { caseStudies } from '$lib/data/caseStudies';
@@ -24,7 +26,11 @@
 
   const title = $derived(`${data.project.name} — Case Study · Ryan Prayoga`);
   const pageUrl = $derived(`${SITE_URL}/work/${slug}`);
-  const ogImage = $derived(data.project.thumbnail ? `${SITE_URL}/og/${slug}.jpg` : `${SITE_URL}/og-image.jpg`);
+  const ogImage = $derived(
+    ['kasbadminton', 'putraselamatmakmur', 'whatsappdesk', 'nativedesign'].includes(slug)
+      ? `${SITE_URL}/og/${slug}.jpg`
+      : `${SITE_URL}/og-image.jpg`,
+  );
   const externalLabel = $derived(
     data.project.destination.kind === 'site'
       ? t.caseStudy.visit
@@ -159,6 +165,7 @@
       {t.caseStudy.results}
     </span>
     <div use:drawCard={{ resketchOnHover: true }} class="mt-6 p-6">
+      <Usage {slug} />
       <ul class="space-y-3">
         {#each study.results as result, resultIndex (result)}
           <li class="flex max-w-prose gap-2.5 leading-relaxed">
@@ -169,4 +176,24 @@
       </ul>
     </div>
   </section>
+  {#if slug === 'kasbadminton'}<a class="text-accent font-display text-xl mt-6 block underline" href="/notes/qris"
+      >{localeStore.value === 'id'
+        ? 'Catatan teknis · Bagaimana saya mencegah pembayaran QRIS tercatat dua kali'
+        : 'Engineering note · Preventing duplicate QRIS payments'} →</a
+    >{/if}
+  {#if slug === 'putraselamatmakmur'}
+    <section class="my-10">
+      <h2 class="text-2xl mb-4">
+        {localeStore.value === 'id' ? 'Dari permintaan ke tagihan' : 'From enquiry to invoice'}
+      </h2>
+      <ol class="grid gap-5 sm:grid-cols-3">
+        {#each localeStore.value === 'id' ? [['Permintaan', 'Pelanggan memilih jenis servis dan menghubungi tim lewat WhatsApp.'], ['Penugasan', 'Staf mengatur penugasan teknisi di aplikasi internal.'], ['Tagihan', 'Tim operasional menyiapkan tagihan di sistem yang terpisah dari katalog publik.']] : [['Enquiry', 'A customer chooses a service and contacts the team on WhatsApp.'], ['Dispatch', 'Staff assign technicians in the internal application.'], ['Invoice', 'The operations team prepares invoices separately from the public catalogue.']] as row, i (row[0])}<li
+          >
+            <h3 class="text-accent text-xl">0{i + 1}. {row[0]}</h3>
+            <p class="mt-2 text-muted">{row[1]}</p>
+          </li>{/each}
+      </ol>
+    </section>
+  {/if}
+  <CaseEnd {slug} />
 </main>

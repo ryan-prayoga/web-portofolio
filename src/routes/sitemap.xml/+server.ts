@@ -1,3 +1,4 @@
+import { servicePages } from '$lib/data/services';
 import { featuredProjects } from '$lib/data/projects';
 import type { RequestHandler } from './$types';
 
@@ -8,6 +9,11 @@ const SITE_URL = 'https://ryanprayoga.dev';
 const routes: Array<{ path: string; changefreq: string; priority: string }> = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
   { path: '/freelance', changefreq: 'weekly', priority: '0.9' },
+  ...['/leadership', '/notes/qris', ...servicePages.map((p) => '/freelance/' + p.slug)].map((path) => ({
+    path,
+    changefreq: 'monthly',
+    priority: '0.7',
+  })),
   ...featuredProjects.map((project) => ({
     path: `/work/${project.slug}`,
     changefreq: 'monthly',

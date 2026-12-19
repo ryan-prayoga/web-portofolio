@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { GET } from '../../src/routes/sitemap.xml/+server';
 import { entries, load } from '../../src/routes/work/[slug]/+page';
+import { servicePages } from '../../src/lib/data/services';
 import { featuredProjects } from '../../src/lib/data/projects';
 
 const asLoadEvent = (slug: string) => ({ params: { slug } }) as never;
@@ -27,6 +28,9 @@ describe('sitemap.xml endpoint', () => {
     expect(locs).toEqual([
       'https://ryanprayoga.dev/',
       'https://ryanprayoga.dev/freelance',
+      'https://ryanprayoga.dev/leadership',
+      'https://ryanprayoga.dev/notes/qris',
+      ...servicePages.map((p) => 'https://ryanprayoga.dev/freelance/' + p.slug),
       ...featuredProjects.map((project) => `https://ryanprayoga.dev/work/${project.slug}`),
     ]);
     expect(new Set(locs).size).toBe(locs.length);

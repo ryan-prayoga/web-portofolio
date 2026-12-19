@@ -1,4 +1,8 @@
 <script lang="ts">
+  import Gallery from '$lib/components/sections/freelance/Gallery.svelte';
+  import Usage from '$lib/components/sections/Usage.svelte';
+  import { servicePages } from '$lib/data/services';
+
   import { localeStore } from '$lib/stores/locale.svelte';
   import { FREELANCE_CONFIG, businessShowcases, getWhatsAppUrl } from '$lib/data/freelanceData';
   import FreelanceFaq from '$lib/components/sections/freelance/FreelanceFaq.svelte';
@@ -8,6 +12,7 @@
   import SketchRule from '$lib/components/ui/SketchRule.svelte';
   import { drawButton, drawCard } from '$lib/actions/drawably';
 
+  let gallery: Gallery;
   const locale = $derived(localeStore.value);
 
   const heroWork = businessShowcases.find((item) => item.project.slug === 'putraselamatmakmur')!;
@@ -22,8 +27,8 @@
 
   const DESCRIPTION = $derived(
     locale === 'id'
-      ? 'Jasa pembuatan website portofolio dan profil bisnis profesional untuk usaha jasa, rental, travel, resto, dan UMKM. Konsultasi gratis langsung dengan Ryan lewat WhatsApp.'
-      : 'Custom business website and portfolio development for services, rentals, travel, dining, and local enterprises. Get a free consultation with Ryan on WhatsApp.',
+      ? 'Jasa pembuatan website perusahaan, toko online, sistem booking, dan aplikasi bisnis di Tangerang. Konsultasi gratis dengan Ryan lewat WhatsApp.'
+      : 'Company websites, online stores, booking systems and custom business apps in Tangerang. Get a free consultation with Ryan on WhatsApp.',
   );
 
   const serviceJsonLd = {
@@ -41,7 +46,7 @@
     founder: {
       '@type': 'Person',
       name: 'Ryan Prayoga',
-      jobTitle: 'Fullstack Developer',
+      jobTitle: 'Full Stack Developer',
       url: 'https://ryanprayoga.dev',
       sameAs: [FREELANCE_CONFIG.github, FREELANCE_CONFIG.linkedin],
     },
@@ -118,8 +123,9 @@
     />
   </div>
 {/snippet}
+<Gallery bind:this={gallery} />
 <main id="top">
-  <header class="mx-auto max-w-6xl px-6 pt-28 pb-14 md:pt-36 md:pb-24 grid items-center gap-12 md:grid-cols-2">
+  <header class="mx-auto max-w-5xl px-6 pt-28 pb-14 md:pt-36 md:pb-24 grid items-center gap-12 md:grid-cols-2">
     <div>
       <h1 class="text-4xl leading-[1.09] tracking-tight text-balance lg:text-5xl">{t.hero.title}</h1>
       <p class="mt-5 text-muted leading-relaxed max-w-prose">{t.hero.body}</p>
@@ -129,6 +135,7 @@
           href="#showcase">{t.hero.see}</a
         >
       </div>
+      <p class="mt-4 text-sm text-muted leading-relaxed">{t.assurance}</p>
     </div>
     <a href="#showcase" aria-label={t.hero.see}
       >{@render preview(heroWork.project, true)}<span class="font-display text-muted text-lg"
@@ -140,17 +147,25 @@
     <SketchRule seed={33} class="text-ink/40 mb-10" />
     <h2>{id ? 'Website dan aplikasi yang sudah digunakan' : 'Websites and apps in use'}</h2>
     {#each businessShowcases as item, i (item.project.slug)}
-      <article class="grid gap-7 md:grid-cols-2 md:gap-14 items-center mt-12">
-        <a
-          href={item.project.destination.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class={i % 2 === 0 ? 'md:order-last' : ''}>{@render preview(item.project)}</a
-        >
+      <article data-project={item.project.slug} class="grid gap-7 md:grid-cols-2 md:gap-14 items-center mt-12">
+        <div class="relative pb-4 {i % 2 === 0 ? 'md:order-last' : ''}">
+          {@render preview(item.project)}
+          <button
+            class="absolute inset-0 flex items-end justify-start cursor-zoom-in text-accent font-display text-lg underline underline-offset-4"
+            onclick={() => gallery.open(item.project.slug)}
+            aria-label="{id ? 'Buka galeri' : 'Open gallery'} {item.project.name}"
+            ><span class="bg-paper px-2">{id ? 'Lihat galeri' : 'View gallery'} · Desktop / {id ? 'HP' : 'Mobile'}</span
+            ></button
+          >
+        </div>
         <div>
-          <p class="font-display text-lg text-accent">{item.type[locale]}</p>
+          <p class="font-display text-lg text-accent">
+            {item.client ? (id ? 'Proyek klien' : 'Client project') : id ? 'Produk digital' : 'Digital product'} · {item
+              .type[locale]}
+          </p>
           <h3 class="text-3xl">{item.project.name}</h3>
           <p class="my-4 text-muted leading-relaxed">{item.body[locale]}</p>
+          <Usage slug={item.project.slug} />
           <div class="flex flex-wrap gap-4 font-display text-lg underline underline-offset-4">
             <a href={item.project.destination.href} target="_blank" rel="noopener noreferrer"
               >{id ? 'Buka website' : 'Visit site'}</a
@@ -191,21 +206,30 @@
     <h2>{t.services.heading}</h2>
     <div class="grid gap-5 mt-8 sm:grid-cols-2 lg:grid-cols-3">
       {#each t.services.items as service (service.icon)}
-        <a
-          use:drawCard={{ resketchOnHover: true }}
-          class="p-6 hover:text-accent"
-          href={getWhatsAppUrl(
-            id
-              ? 'Halo Ryan, saya ingin konsultasi gratis tentang ' + service.tag
-              : 'Hi Ryan, I’d like a free consultation about ' + service.tag,
-          )}
-        >
+        {@const page = servicePages.find((s) => s.icon === service.icon)!}
+        <article use:drawCard={{ resketchOnHover: true }} class="p-6 flex flex-col">
           <Icon name={service.icon} size={25} />
-          <h3 class="mt-3 text-2xl">{service.tag}</h3>
+          <h3 class="mt-3 text-2xl"><a href="/freelance/{page.slug}" class="hover:text-accent">{service.tag}</a></h3>
           <p class="my-3 text-muted leading-relaxed">{service.body}</p>
-          <span class="text-accent font-display text-lg">{id ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'}</span></a
-        >
+          <div class="mt-auto flex flex-wrap items-center gap-4 font-display text-lg">
+            <a href="/freelance/{page.slug}" class="underline underline-offset-4"
+              >{id ? 'Detail layanan' : 'Learn more'}</a
+            ><a
+              class="text-accent"
+              data-service={page.slug}
+              href={getWhatsAppUrl(
+                (id ? 'Halo Ryan, saya ingin konsultasi gratis tentang ' : 'Hi Ryan, I’d like to discuss ') +
+                  service.tag,
+              )}>WhatsApp →</a
+            >
+          </div>
+        </article>
       {/each}
+    </div>
+    <div class="mt-7 flex flex-wrap gap-5 font-display text-xl underline underline-offset-4">
+      {#each servicePages.filter((s) => !s.icon) as page (page.slug)}<a href="/freelance/{page.slug}"
+          >{page[locale][0]}</a
+        >{/each}
     </div>
   </section>
   <section id="process">
@@ -217,6 +241,16 @@
           <p class="mt-3 text-muted leading-relaxed">{step[1]}</p>
         </li>{/each}
     </ol>
+  </section>
+  <section id="handover" class="bg-accent-soft">
+    <h2>{id ? 'Yang kita sepakati sebelum mulai' : 'What we agree before starting'}</h2>
+    <dl class="mt-7 grid sm:grid-cols-2 gap-6">
+      {#each id ? [['Lingkup tertulis', 'Fitur, jadwal, tahapan pembayaran, dan batas revisi dicatat dalam penawaran untuk Anda tinjau.'], ['Hak dan akses', 'Kita tentukan pemilik domain, akun hosting, hak atas kode, serta berkas yang Anda terima saat serah terima.'], ['Uji sebelum rilis', 'Anda bisa mencoba versi pratinjau di HP dan laptop, lalu memberi masukan sebelum website dibuka untuk umum.'], ['Dukungan setelah rilis', 'Kita sepakati masa bantuan, cara melaporkan kendala, dan panduan untuk memperbarui konten atau memindahkan hosting.']] : [['Written scope', 'Review the features, timeline, payment milestones and revision limits in a written proposal.'], ['Ownership and access', 'We agree on domain ownership, hosting access, source code rights and the files included in the handover.'], ['Review before launch', 'Try a preview on your phone and laptop and share feedback before the public launch.'], ['Support after launch', 'We define a support period, a way to report issues and guidance on updating content or moving hosts.']] as row (row[0])}<div
+        >
+          <dt class="font-display text-xl text-accent">{row[0]}</dt>
+          <dd class="leading-relaxed mt-1">{row[1]}</dd>
+        </div>{/each}
+    </dl>
   </section>
   <FreelanceFaq />
   <section id="contact" class="text-center">

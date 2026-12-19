@@ -1,6 +1,8 @@
 <script lang="ts">
   import '../app.css';
   import 'lenis/dist/lenis.css';
+  import { afterNavigate } from '$app/navigation';
+  import { channel, record, recordClick } from '$lib/utils/analytics';
   import { onMount } from 'svelte';
   import { localeStore } from '$lib/stores/locale.svelte';
   import { page } from '$app/state';
@@ -24,33 +26,12 @@
     localeStore.setRouteDefault(defaultLocaleFor(page.url));
   });
 
-  // Only send event names and public paths to the local analytics queue.
-  // Do not include form fields, message text or query strings.
-  function recordClick(event: MouseEvent) {
-    if (!(event.target instanceof Element)) return;
-    const link = event.target.closest('a');
-    if (!link) return;
-    const action =
-      link.hostname === 'wa.me'
-        ? 'whatsapp_click'
-        : link.hostname.endsWith('linkedin.com')
-          ? 'linkedin_click'
-          : link.pathname.startsWith('/cv/')
-            ? 'cv_download'
-            : link.pathname.startsWith('/work/')
-              ? 'case_study_open'
-              : null;
-    if (!action) return;
-    const analytics = window as Window & { dataLayer?: Record<string, string>[] };
-    (analytics.dataLayer ??= []).push({
-      event: action,
-      source: location.pathname,
-      section: link.closest('section')?.id || link.closest('header,nav,footer')?.tagName.toLowerCase() || 'main',
-      destination: link.origin === location.origin ? link.pathname : link.hostname,
-    });
-  }
+  afterNavigate(({ from, to }) => {
+    if (from && to?.route.id && from.url.pathname !== to.url.pathname) record('page_view', 'main', 'internal');
+  });
   onMount(() => {
     localeStore.init();
+    if (page.route.id && page.status === 200) record('page_view', 'main', channel(document.referrer));
     document.addEventListener('click', recordClick, true);
     document.documentElement.classList.add('hydrated');
 

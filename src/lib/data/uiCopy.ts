@@ -88,9 +88,9 @@ export const uiCopy: Record<Locale, UiCopy> = {
     contact: {
       label: 'Contact',
       heading: 'Let’s talk.',
-      body: 'Open for fullstack and backend roles.',
+      body: 'I’m open to full-time roles as a Full Stack Developer, Backend Engineer or Technical Lead.',
       emailCta: 'Send email',
-      emailNote: 'Fastest response time · Open for direct conversation',
+      emailNote: 'Onsite, hybrid or remote · Based in Tangerang',
     },
     footer: { note: '', backToTop: 'Back to top' },
     a11y: {
@@ -151,9 +151,9 @@ export const uiCopy: Record<Locale, UiCopy> = {
     contact: {
       label: 'Kontak',
       heading: 'Ngobrol, yuk.',
-      body: 'Terbuka untuk peran fullstack dan backend.',
+      body: 'Saya terbuka untuk posisi penuh waktu sebagai Full Stack Developer, Backend Engineer, atau Technical Lead.',
       emailCta: 'Kirim email',
-      emailNote: 'Respons paling cepat · Terbuka untuk ngobrol langsung',
+      emailNote: 'Di kantor, hybrid, atau remote · Domisili Tangerang',
     },
     footer: { note: '', backToTop: 'Ke atas' },
     a11y: {

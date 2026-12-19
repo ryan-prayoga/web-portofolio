@@ -1,4 +1,6 @@
 <script lang="ts">
+  import { page } from '$app/state';
+
   import Icon from '$lib/components/Icon.svelte';
   import { localeStore } from '$lib/stores/locale.svelte';
   import { freelanceCopy } from '$lib/data/freelanceCopy';
@@ -6,6 +8,7 @@
   import { profile } from '$lib/data/profile';
   import SketchRule from '$lib/components/ui/SketchRule.svelte';
 
+  const home = $derived(page.params.service ? '/freelance' : '');
   const t = $derived(freelanceCopy[localeStore.value]);
 
   function toTop(event: Event) {
@@ -35,11 +38,11 @@
         {t.footer.linksHeading}
       </span>
       <ul class="flex flex-col gap-2">
-        <li><a href="#showcase">{t.nav.showcase}</a></li>
-        <li><a href="#services" class="hover:text-accent transition-colors">{t.nav.services}</a></li>
-        <li><a href="#why-us" class="hover:text-accent transition-colors">{t.nav.whyUs}</a></li>
-        <li><a href="#process" class="hover:text-accent transition-colors">{t.nav.process}</a></li>
-        <li><a href="#faq" class="hover:text-accent transition-colors">{t.nav.faq}</a></li>
+        <li><a href="{home}#showcase">{t.nav.showcase}</a></li>
+        <li><a href="{home}#services" class="hover:text-accent transition-colors">{t.nav.services}</a></li>
+        <li><a href="{home}#why-us" class="hover:text-accent transition-colors">{t.nav.whyUs}</a></li>
+        <li><a href="{home}#process" class="hover:text-accent transition-colors">{t.nav.process}</a></li>
+        <li><a href="{home}#faq" class="hover:text-accent transition-colors">{t.nav.faq}</a></li>
       </ul>
     </div>
 

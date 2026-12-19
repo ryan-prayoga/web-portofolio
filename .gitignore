@@ -39,3 +39,6 @@ artifacts/
 
 # Debug screenshots
 v3-*.jpeg
+
+# Private local aggregate analytics
+.stats/

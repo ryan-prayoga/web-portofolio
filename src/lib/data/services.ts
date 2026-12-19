@@ -1,0 +1,138 @@
+export const servicePages = [
+  {
+    slug: 'company-profile',
+    icon: 'globe',
+    example: 'putraselamatmakmur',
+    id: [
+      'Jasa pembuatan website company profile',
+      'Calon mitra perlu melihat bidang usaha, wilayah layanan, dan hasil kerja sebelum meminta penawaran.',
+      'Susun profil perusahaan, galeri pekerjaan dan halaman layanan. Arahkan setiap permintaan ke admin yang sesuai dengan pesan WhatsApp berisi nama layanan.',
+      'Siapkan logo, daftar layanan, foto proyek yang boleh ditampilkan dan wilayah kerja.',
+    ],
+    en: [
+      'Company websites',
+      'Prospective partners need to see your work and service area before asking for a quote.',
+      'Present the company, completed projects and individual services. Route each enquiry to the right contact with the service already named.',
+      'Bring your logo, service list, approved photos and coverage area.',
+    ],
+  },
+  {
+    slug: 'landing-page',
+    icon: 'bolt',
+    example: 'statuswahd',
+    id: [
+      'Jasa pembuatan landing page',
+      'Pengunjung dari iklan perlu memahami satu penawaran dan tahu langkah berikutnya.',
+      'Tampilkan manfaat utama, contoh hasil dan jawaban atas keberatan yang sering muncul. Hubungkan tombol utama ke formulir atau WhatsApp sesuai tujuan kampanye.',
+      'Ceritakan target audiens, sumber kunjungan, penawaran, dan tindakan yang ingin diukur.',
+    ],
+    en: [
+      'Campaign landing pages',
+      'Visitors arriving from an ad need to recognise the offer and know what to do next.',
+      'Show key benefits, examples and answers to common objections. Route visitors to a form or WhatsApp based on the campaign goal.',
+      'Bring your audience, traffic source, offer and the action you want to measure.',
+    ],
+  },
+  {
+    slug: 'toko-online',
+    icon: 'gallery',
+    example: 'putraselamatmakmur',
+    id: [
+      'Jasa pembuatan toko online',
+      'Pelanggan bisa memilih varian produk tanpa bertanya satu per satu ke admin.',
+      'Mulai dari katalog dengan filter dan keranjang. Isi keranjang bisa dirangkum untuk WhatsApp. Jika stok berubah cepat, kita bahas sinkronisasi dan konfirmasi pembayaran.',
+      'Kirim contoh produk, variasi, aturan stok, pengiriman dan cara pembayaran.',
+    ],
+    en: [
+      'Online stores',
+      'Let customers choose variants without messaging your team about each product.',
+      'Start with a searchable catalogue and basket. Send an order summary to WhatsApp or plan inventory updates and payment confirmation for faster-moving stock.',
+      'Share sample products, variants, delivery, inventory and payment rules.',
+    ],
+  },
+  {
+    slug: 'sistem-booking',
+    icon: 'clock',
+    example: 'kasbadminton',
+    id: [
+      'Jasa pembuatan sistem booking',
+      'Untuk rental, klinik, dan tempat olahraga, jadwal yang jelas membantu pelanggan memilih waktu.',
+      'Pelanggan memilih layanan dan waktu. Kita tentukan kapan slot dikunci, siapa yang mengonfirmasi, dan bagaimana perubahan atau pembatalan ditangani.',
+      'Siapkan jam operasional, kapasitas tiap slot, durasi dan aturan pembatalan.',
+    ],
+    en: [
+      'Booking systems',
+      'Clear time slots help customers reserve rentals, appointments and sports facilities.',
+      'Customers choose a service and time. We define when to hold a slot, who confirms it and how to handle changes and cancellations.',
+      'Share opening hours, capacity, appointment length and cancellation rules.',
+    ],
+  },
+  {
+    slug: 'website-top-up',
+    icon: 'phone',
+    example: 'kasbadminton',
+    id: [
+      'Jasa pembuatan website top up',
+      'Pembeli produk digital perlu memastikan tujuan pengisian dan memantau transaksi.',
+      'Susun pilihan produk, validasi ID pelanggan dan tampilkan status pesanan. Kita petakan respons pemasok saat pembayaran berhasil tetapi pengisian masih tertunda.',
+      'Siapkan jenis produk, penyedia layanan, dokumentasi integrasi publik dan alur penanganan komplain.',
+    ],
+    en: [
+      'Digital top-up websites',
+      'Customers need to check the destination account and follow their transaction.',
+      'Plan product selection, account validation and order tracking. Define what happens if payment succeeds while fulfilment is pending.',
+      'Bring your product types, provider, public integration guide and support process.',
+    ],
+  },
+  {
+    slug: 'aplikasi-web',
+    icon: 'pulse',
+    example: 'kasbadminton',
+    id: [
+      'Jasa pembuatan aplikasi web khusus',
+      'Saat pekerjaan tersebar di chat dan spreadsheet, tim sulit melihat status terbaru.',
+      'Kita petakan satu proses dari permintaan sampai selesai, termasuk hak akses, pencatatan perubahan dan laporan yang dibutuhkan setiap peran.',
+      'Bawa satu contoh alur kerja tanpa data pribadi serta daftar pihak yang menangani setiap tahap.',
+    ],
+    en: [
+      'Custom web applications',
+      'Work spread across chats and spreadsheets makes current status hard to track.',
+      'Map a request from intake to completion, including permissions, change history and reports for each role.',
+      'Describe one workflow without personal data and identify the people responsible for each step.',
+    ],
+  },
+  {
+    slug: 'dashboard-admin',
+    icon: '',
+    example: 'putraselamatmakmur',
+    id: [
+      'Jasa pembuatan dashboard admin',
+      'Admin perlu melihat pekerjaan tertunda, sementara pemilik usaha memerlukan ringkasan operasional.',
+      'Tentukan data yang bisa diubah setiap peran, filter status, dan laporan berkala. Contohnya, tim servis mengatur penugasan teknisi dan menerbitkan tagihan dari satu aplikasi.',
+      'Siapkan contoh kolom laporan yang disamarkan dan pembagian tugas staf.',
+    ],
+    en: [
+      'Admin dashboards',
+      'Staff need a queue of unfinished tasks while managers need an overview.',
+      'Define editable fields, status filters and scheduled reports. A service team might assign technicians and issue invoices in one application.',
+      'Share a redacted report layout and describe staff responsibilities.',
+    ],
+  },
+  {
+    slug: 'jasa-website-tangerang',
+    icon: '',
+    example: 'putraselamatmakmur',
+    id: [
+      'Jasa pembuatan website di Tangerang',
+      'Saya Ryan, developer di Tangerang. Saya membantu usaha lokal menjelaskan layanan dan menjangkau pelanggan di area kerja mereka.',
+      'Tampilkan kecamatan yang dilayani, jam buka, petunjuk lokasi dan galeri pekerjaan. Pertanyaan dari tiap wilayah bisa diarahkan ke kontak yang tepat lewat WhatsApp.',
+      'Kirim cakupan layanan, alamat yang boleh dipublikasikan dan cara pelanggan biasanya menghubungi Anda.',
+    ],
+    en: [
+      'Website development in Tangerang',
+      'I’m Ryan, a developer in Tangerang helping local businesses explain what they offer and where they work.',
+      'Publish service districts, opening hours, directions and past work. Route enquiries from each area to the right WhatsApp contact.',
+      'Share your service area, public address and usual customer contact process.',
+    ],
+  },
+] as const;

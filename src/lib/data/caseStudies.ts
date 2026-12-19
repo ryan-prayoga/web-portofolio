@@ -134,7 +134,7 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         },
         {
           title: 'Optional delivery',
-          body: 'Only tapping Send uploads the compressed file to the service for delivery to the user’s WhatsApp chat.',
+          body: 'In the local workflow, tapping Send uploads the compressed file for delivery to the user’s WhatsApp chat. Server-side processing uses a separate upload.',
         },
       ],
       results: [
@@ -265,7 +265,7 @@ export const caseStudies: Record<Locale, Record<FeaturedSlug, CaseStudy>> = {
         },
         {
           title: 'Pengiriman opsional',
-          body: 'Berkas hasil kompresi baru diunggah ke layanan untuk diteruskan ke chat WhatsApp pengguna setelah pengguna menekan Kirim.',
+          body: 'Pada alur lokal, tombol Kirim mengunggah hasil kompresi untuk diteruskan ke WhatsApp. Pemrosesan di server menggunakan unggahan terpisah.',
         },
       ],
       results: [

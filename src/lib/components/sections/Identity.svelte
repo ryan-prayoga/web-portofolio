@@ -24,17 +24,22 @@
   ]);
 </script>
 
-<header class="mx-auto max-w-5xl px-6 pt-28 pb-14 sm:pt-36">
-  <div class="grid items-start gap-10 sm:grid-cols-[1fr_auto]">
+<header class="mx-auto max-w-5xl px-6 pt-22 pb-14 sm:pt-36">
+  <div class="grid items-start gap-6 sm:gap-10 sm:grid-cols-[1fr_auto]">
     <div>
       <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
         {profile.name}<span class="text-accent">.</span>
       </h1>
       <p class="mt-2 text-xl sm:text-2xl font-display font-semibold text-accent">{profile.role}</p>
-      <p class="mt-5 max-w-prose leading-relaxed text-muted">{t.hero.positioning}</p>
+      <p class="mt-3 max-w-prose leading-relaxed text-muted">{t.hero.positioning}</p>
 
       <p class="mt-4 font-mono text-xs leading-6">Go · TypeScript · SvelteKit · PostgreSQL · Flutter</p>
       <p class="mt-1 text-muted text-sm">{profile.location} · WIB (UTC+7)</p>
+      <a href="#contact" class="mt-2 inline-block text-accent font-display text-lg leading-tight hover:underline"
+        >{locale === 'id' ? 'Terbuka untuk kerja penuh waktu' : 'Open to full-time work'} · Onsite / Hybrid / Remote<span
+          class="block text-sm text-muted font-sans mt-1">Full Stack Developer · Backend Engineer · Technical Lead</span
+        ></a
+      >
       <div class="no-print mt-6 flex flex-wrap items-center gap-4">
         <a
           href={cvLinks[locale]}

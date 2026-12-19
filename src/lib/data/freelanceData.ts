@@ -22,6 +22,8 @@ export function getWhatsAppUrl(text: string): string {
 export const businessShowcases = [
   {
     project: projects.find((p) => p.slug === 'kasbadminton')!,
+    detail: { id: 'Kas dan turnamen', en: 'Finances and tournaments' },
+    client: false,
     type: { id: 'Aplikasi komunitas olahraga', en: 'Sports club app' },
     body: {
       id: 'Pengurus bisa mencatat iuran, membagi biaya lapangan dan mengatur pertandingan. Anggota bisa mengecek saldo dan membayar lewat QRIS dari HP.',
@@ -30,6 +32,8 @@ export const businessShowcases = [
   },
   {
     project: projects.find((p) => p.slug === 'putraselamatmakmur')!,
+    detail: { id: 'Katalog layanan', en: 'Service catalogue' },
+    client: true,
     type: { id: 'Website jasa forklift', en: 'Forklift services' },
     body: {
       id: 'Pelanggan bisa mengecek layanan dan wilayah servis sebelum menghubungi teknisi lewat WhatsApp. Tim internal punya aplikasi sendiri untuk mengatur penugasan dan tagihan.',
@@ -38,6 +42,8 @@ export const businessShowcases = [
   },
   {
     project: projects.find((p) => p.slug === 'statuswahd')!,
+    detail: { id: 'Perbandingan hasil', en: 'Quality comparison' },
+    client: false,
     type: { id: 'Aplikasi foto dan video', en: 'Photo and video app' },
     body: {
       id: 'Pemilik usaha bisa menyiapkan foto produk dan video promosi untuk Status WhatsApp langsung dari browser HP. Pilih file, lalu kirim hasil Full HD ke WhatsApp tanpa perlu membuat akun.',

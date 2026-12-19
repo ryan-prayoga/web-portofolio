@@ -2,6 +2,8 @@
   import { localeStore } from '$lib/stores/locale.svelte';
   import { uiCopy } from '$lib/data/uiCopy';
   import { portfolioProjects } from '$lib/data/projects';
+  import Gallery from './freelance/Gallery.svelte';
+  import { businessShowcases } from '$lib/data/freelanceData';
   import { projectCopy } from '$lib/data/projectCopy';
   import { reveal } from '$lib/actions/reveal';
   import { drawCard, drawBadge, drawButton } from '$lib/actions/drawably';
@@ -9,11 +11,13 @@
   import TapedPhoto from '$lib/components/ui/TapedPhoto.svelte';
   import Icon from '$lib/components/Icon.svelte';
 
+  let gallery: Gallery;
   const t = $derived(uiCopy[localeStore.value]);
   const copy = $derived(projectCopy[localeStore.value]);
   const featured = portfolioProjects.filter((project) => project.featured);
 </script>
 
+<Gallery bind:this={gallery} />
 <section id="work" class="mx-auto max-w-5xl px-6 py-14" aria-labelledby="work-heading">
   <div use:reveal>
     <div class="inline-block relative">
@@ -64,6 +68,11 @@
               <Icon name="arrowRight" size={13} />
             </a>
 
+            {#if businessShowcases.some((s) => s.project.slug === project.slug)}
+              <button
+                class="text-accent font-display text-lg cursor-pointer underline underline-offset-4"
+                onclick={() => gallery.open(project.slug)}>{localeStore.value === 'id' ? 'Galeri' : 'Gallery'}</button
+              >{/if}
             <a
               href={project.destination.href}
               target="_blank"
@@ -78,32 +87,42 @@
 
         {#if base}
           <div class="flex min-w-0 items-center p-4 pt-6 sm:p-7">
-            <TapedPhoto
+            {#snippet thumbnail()}
+              <picture>
+                <source
+                  type="image/avif"
+                  srcset="{base}-sm.avif 700w, {base}.avif 1100w"
+                  sizes="(max-width: 768px) 92vw, 44vw"
+                />
+                <img
+                  src={project.thumbnail}
+                  srcset="{base}-sm.webp 700w, {base}.webp 1100w"
+                  sizes="(max-width: 768px) 92vw, 44vw"
+                  alt=""
+                  width="1100"
+                  height="688"
+                  loading="lazy"
+                  decoding="async"
+                  class="block h-auto w-full"
+                />
+              </picture>
+            {/snippet}<TapedPhoto
               class="w-full"
               tilt={index % 2 === 0 ? 1.1 : -1.3}
               caption="{t.fig} 0{index + 1} — {project.name}"
               decorativeCaption
             >
-              <a href="/work/{project.slug}" class="block overflow-hidden" aria-hidden="true" tabindex="-1">
-                <picture>
-                  <source
-                    type="image/avif"
-                    srcset="{base}-sm.avif 700w, {base}.avif 1100w"
-                    sizes="(max-width: 768px) 92vw, 44vw"
-                  />
-                  <img
-                    src={project.thumbnail}
-                    srcset="{base}-sm.webp 700w, {base}.webp 1100w"
-                    sizes="(max-width: 768px) 92vw, 44vw"
-                    alt=""
-                    width="1100"
-                    height="688"
-                    loading="lazy"
-                    decoding="async"
-                    class="block h-auto w-full"
-                  />
-                </picture>
-              </a>
+              {#if businessShowcases.some((s) => s.project.slug === project.slug)}
+                <button
+                  class="block w-full cursor-zoom-in"
+                  aria-label="{localeStore.value === 'id' ? 'Buka galeri' : 'Open gallery'} {project.name}"
+                  onclick={() => gallery.open(project.slug)}>{@render thumbnail()}</button
+                >
+              {:else}
+                <a href="/work/{project.slug}" class="block overflow-hidden" aria-hidden="true" tabindex="-1"
+                  >{@render thumbnail()}</a
+                >
+              {/if}
             </TapedPhoto>
           </div>
         {/if}

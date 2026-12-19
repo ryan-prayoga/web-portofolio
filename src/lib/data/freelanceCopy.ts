@@ -9,10 +9,11 @@ export const freelanceCopy = {
       personalPortfolio: 'Portofolio',
       ctaConsultation: 'Konsultasi gratis',
     },
+    assurance: 'Konsultasi gratis tanpa kewajiban memesan. Kita pilih fitur sesuai anggaran Anda.',
     message: 'Halo Ryan, saya ingin konsultasi gratis untuk membuat website. Usaha saya bergerak di bidang …',
     hero: {
-      title: 'Website usaha yang memudahkan pelanggan memesan lewat WhatsApp.',
-      body: 'Saya Ryan, developer di Tangerang. Saya bantu Anda memilih fitur yang sesuai dengan kebutuhan dan anggaran, mulai dari katalog sederhana sampai sistem pemesanan.',
+      title: 'Website dan aplikasi sesuai kebutuhan bisnis Anda.',
+      body: 'Saya Ryan, developer di Tangerang dengan pengalaman lebih dari 4 tahun. Saya membantu bisnis menampilkan layanan, menerima pesanan lewat WhatsApp, dan mengelola operasional.',
       cta: 'Konsultasi gratis via WhatsApp',
       see: 'Lihat hasil karya',
     },
@@ -22,21 +23,33 @@ export const freelanceCopy = {
         {
           icon: 'globe',
           tag: 'Profil perusahaan',
-          body: 'Kenali usaha Anda lewat layanan, hasil pekerjaan, dan lokasi kantor.',
+          body: 'Calon mitra bisa melihat layanan, hasil pekerjaan, dan lokasi kantor Anda.',
         },
-        { icon: 'bolt', tag: 'Landing page', body: 'Lihat satu penawaran dan langsung tanyakan promo lewat WhatsApp.' },
+        {
+          icon: 'bolt',
+          tag: 'Landing page',
+          body: 'Pengunjung iklan bisa melihat penawaran dan bertanya lewat WhatsApp.',
+        },
         {
           icon: 'gallery',
           tag: 'Toko online',
-          body: 'Telusuri katalog, pilih produk dan kirim pesanan dari keranjang.',
+          body: 'Pembeli bisa mencari produk, memilih varian, dan mengirim pesanan dari keranjang.',
         },
-        { icon: 'clock', tag: 'Sistem booking', body: 'Pilih layanan dan jadwal untuk reservasi atau sewa.' },
+        {
+          icon: 'clock',
+          tag: 'Sistem booking',
+          body: 'Pelanggan bisa memilih layanan dan jadwal untuk reservasi atau sewa.',
+        },
         {
           icon: 'phone',
           tag: 'Website top up',
-          body: 'Pilih produk digital, masukkan ID tujuan dan cek status transaksi.',
+          body: 'Pembeli bisa memilih produk digital, memasukkan ID tujuan, dan mengecek status transaksi.',
         },
-        { icon: 'pulse', tag: 'Sistem khusus', body: 'Pantau pesanan, sementara tim Anda mengelola stok dan tagihan.' },
+        {
+          icon: 'pulse',
+          tag: 'Sistem khusus',
+          body: 'Pelanggan bisa memantau pesanan saat tim Anda mengelola stok dan tagihan.',
+        },
       ],
     },
     process: [
@@ -45,7 +58,7 @@ export const freelanceCopy = {
         'Kirim kebutuhan lewat WhatsApp. Saya bantu susun prioritas fitur, estimasi, dan jadwal.',
       ],
       [
-        'Coba versi demo',
+        'Tinjau website Anda',
         'Buka dari HP atau laptop, cek isi dan coba alur pemesanan. Saya sesuaikan berdasarkan masukan Anda.',
       ],
       [
@@ -78,10 +91,11 @@ export const freelanceCopy = {
       personalPortfolio: 'Portfolio',
       ctaConsultation: 'Free consultation',
     },
+    assurance: 'Free consultation, no obligation. Let’s choose features that fit your budget.',
     message: 'Hi Ryan, I’d like a free website consultation. My business is …',
     hero: {
-      title: 'A business website that makes it easy to order on WhatsApp.',
-      body: 'I’m Ryan, a developer in Tangerang. From a simple catalogue to a booking system, I’ll help you choose features that fit your business and budget.',
+      title: 'Websites and apps built around your business.',
+      body: 'I’m Ryan, a developer in Tangerang with over four years of experience. I help businesses showcase services, take orders via WhatsApp and manage daily operations.',
       cta: 'Free consultation on WhatsApp',
       see: 'See my work',
     },
@@ -105,7 +119,10 @@ export const freelanceCopy = {
         'Tell me about your business',
         'Send me a WhatsApp message. I’ll help prioritise features and propose an estimate and timeline.',
       ],
-      ['Try the demo', 'Review the content and try ordering on your phone or laptop. I’ll incorporate your feedback.'],
+      [
+        'Review your website',
+        'Review the content and try ordering on your phone or laptop. I’ll incorporate your feedback.',
+      ],
       ['Go live', 'I’ll connect your domain, test links and forms, and hand over access with a walkthrough.'],
     ],
     faq: {
