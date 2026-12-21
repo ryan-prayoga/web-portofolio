@@ -24,6 +24,10 @@
       {localeStore.value === 'id' ? 'Jasa pembuatan website' : 'Web development services'}
       <Icon name="arrowUpRight" size={12} />
     </a>
+    <a href="https://dibuatryan.com/" class="hover:text-accent inline-flex items-center gap-1 transition-colors">
+      dibuatryan.com — {localeStore.value === 'id' ? 'website gratis buat usaha' : 'free websites for small businesses'}
+      <Icon name="arrowUpRight" size={12} />
+    </a>
     <a href="#top" onclick={toTop} class="no-print hover:text-accent inline-flex items-center gap-1">
       {t.footer.backToTop}
       <Icon name="arrowUp" size={12} />
